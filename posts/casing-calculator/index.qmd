@@ -1,0 +1,169 @@
+---
+title: Casing calculator for making hardcover books
+description: Calculate cardboard cutting dimensions for bookbinding cases.
+date: Mar 20, 2026
+categories:
+    - fun
+    - bookbinding
+---
+
+Calculate the dimensions for cutting cardboard pieces for a hardcover book case.
+
+```{=html}
+<style>
+  .calculator {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 40px;
+    border: 4px solid rgb(233, 150, 205);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(165, 37, 122, 0.1);
+  }
+  .calculator label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 4px;
+    font-weight: bold;
+  }
+  .calculator input, .calculator select {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+  .calculator button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 16px;
+    background-color: #CED5DA;
+    color: rgb(0, 0, 0);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .calculator button:hover {
+    background-color: rgb(233, 150, 205);
+  }
+  .result {
+    margin-top: 20px;
+    padding: 16px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    border-left: 4px solid rgb(233, 150, 205);
+  }
+  .result h3 {
+    margin-top: 0;
+  }
+  .result-item {
+    margin: 8px 0;
+  }
+  .input-row {
+    display: flex;
+    gap: 10px;
+  }
+  .input-row > div {
+    flex: 1;
+  }
+</style>
+
+<div class="calculator">
+  <label for="unit">Units</label>
+  <select id="unit" onchange="updateLabels()">
+    <option value="cm">Centimeters (cm)</option>
+    <option value="in">Inches (in)</option>
+  </select>
+
+  <label for="square">Square (overhang)</label>
+  <select id="square">
+    <option value="3">3 mm</option>
+    <option value="1.5">1.5 mm</option>
+  </select>
+
+  <label for="boardThickness">Board thickness</label>
+  <select id="boardThickness">
+    <option value="1.5">1.5 mm</option>
+    <option value="2" selected>2 mm</option>
+    <option value="3">3 mm</option>
+  </select>
+
+  <label for="hinge">Hinge size</label>
+  <select id="hinge">
+    <option value="5">5 mm</option>
+    <option value="7" selected>7 mm</option>
+    <option value="12">12 mm</option>
+  </select>
+
+  <div class="input-row">
+    <div>
+      <label for="textblockHeight">Textblock height <span id="heightUnit">(cm)</span></label>
+      <input type="number" id="textblockHeight" value="20" min="0" step="0.1">
+    </div>
+    <div>
+      <label for="textblockWidth">Textblock width <span id="widthUnit">(cm)</span></label>
+      <input type="number" id="textblockWidth" value="14" min="0" step="0.1">
+    </div>
+  </div>
+
+  <label for="spineWidth">Spine width (book thickness) <span id="spineUnit">(cm)</span></label>
+  <input type="number" id="spineWidth" value="2" min="0" step="0.1">
+
+  <button onclick="calculate()">Calculate</button>
+
+  <div class="result" id="result" style="display: none;"></div>
+</div>
+
+<script>
+  function updateLabels() {
+    const unit = document.getElementById('unit').value;
+    document.getElementById('heightUnit').textContent = `(${unit})`;
+    document.getElementById('widthUnit').textContent = `(${unit})`;
+    document.getElementById('spineUnit').textContent = `(${unit})`;
+  }
+
+  function calculate() {
+    const unit = document.getElementById('unit').value;
+    const square = parseFloat(document.getElementById('square').value); // in mm
+    const boardThickness = parseFloat(document.getElementById('boardThickness').value); // in mm
+    const hinge = parseFloat(document.getElementById('hinge').value); // in mm
+    const textblockHeight = parseFloat(document.getElementById('textblockHeight').value);
+    const textblockWidth = parseFloat(document.getElementById('textblockWidth').value);
+    const spineWidth = parseFloat(document.getElementById('spineWidth').value);
+
+    // Convert to the working unit
+    const squareInUnit = unit === 'cm' ? square / 10 : square / 25.4;
+    const boardInUnit = unit === 'cm' ? boardThickness / 10 : boardThickness / 25.4;
+    const gapMm = hinge;
+    const gapInUnit = unit === 'cm' ? gapMm / 10 : gapMm / 25.4;
+
+    // Calculations
+    const coverHeight = textblockHeight + (2 * squareInUnit);
+    const coverWidth = textblockWidth - gapInUnit; // reduced by hinge to maintain fore-edge overhang
+    const spinePieceWidth = spineWidth + (2 * boardInUnit);
+
+    // Total case width (for reference)
+    const totalCaseWidth = (2 * coverWidth) + spinePieceWidth + (2 * gapInUnit);
+
+    const resultElement = document.getElementById('result');
+    resultElement.style.display = 'block';
+    resultElement.innerHTML = `
+      <h3>Cut List</h3>
+      <div class="result-item"><strong>Cover boards (cut 2):</strong> ${coverHeight.toFixed(2)} ${unit} x ${coverWidth.toFixed(2)} ${unit}</div>
+      <div class="result-item"><strong>Spine piece (cut 1):</strong> ${coverHeight.toFixed(2)} ${unit} x ${spinePieceWidth.toFixed(2)} ${unit}</div>
+
+      <h3>Assembly</h3>
+      <div class="result-item"><strong>Gap between spine & covers:</strong> ${gapMm} mm (${gapInUnit.toFixed(2)} ${unit})</div>
+      <div class="result-item"><strong>Total case width:</strong> ${totalCaseWidth.toFixed(2)} ${unit}</div>
+
+      <h3>Notes</h3>
+      <p style="font-size: 0.9em; margin-bottom: 0;">
+        Cover height = textblock height + 2 &times; square<br>
+        Cover width = textblock width - hinge size<br>
+        Spine width = book thickness + 2 &times; board thickness<br>
+        Gap = hinge size
+      </p>
+    `;
+  }
+</script>
+```

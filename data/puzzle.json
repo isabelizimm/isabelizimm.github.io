@@ -1,0 +1,481 @@
+{
+  "rows": 12,
+  "cols": 12,
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "letter": "P",
+      "number": 1
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "letter": "A"
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "letter": "T"
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "letter": "S",
+      "number": 2
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "letter": "Y"
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "letter": "N",
+      "number": 3
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "letter": "U"
+    },
+    {
+      "row": 0,
+      "col": 8,
+      "letter": "M"
+    },
+    {
+      "row": 0,
+      "col": 9,
+      "letter": "B",
+      "number": 4
+    },
+    {
+      "row": 0,
+      "col": 10,
+      "letter": "A"
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "letter": "Y"
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "letter": "C"
+    },
+    {
+      "row": 1,
+      "col": 9,
+      "letter": "O"
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "letter": "M"
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "letter": "I"
+    },
+    {
+      "row": 2,
+      "col": 6,
+      "letter": "T",
+      "number": 5
+    },
+    {
+      "row": 2,
+      "col": 9,
+      "letter": "K"
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "letter": "C"
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "letter": "I",
+      "number": 6
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "letter": "P"
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "letter": "Y"
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "letter": "K"
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "letter": "E"
+    },
+    {
+      "row": 3,
+      "col": 7,
+      "letter": "R"
+    },
+    {
+      "row": 3,
+      "col": 8,
+      "letter": "N"
+    },
+    {
+      "row": 3,
+      "col": 9,
+      "letter": "E"
+    },
+    {
+      "row": 3,
+      "col": 10,
+      "letter": "L"
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "letter": "Y"
+    },
+    {
+      "row": 4,
+      "col": 6,
+      "letter": "N"
+    },
+    {
+      "row": 4,
+      "col": 9,
+      "letter": "H"
+    },
+    {
+      "row": 5,
+      "col": 2,
+      "letter": "X",
+      "number": 7
+    },
+    {
+      "row": 5,
+      "col": 6,
+      "letter": "S"
+    },
+    {
+      "row": 6,
+      "col": 1,
+      "letter": "M",
+      "number": 8
+    },
+    {
+      "row": 6,
+      "col": 2,
+      "letter": "A"
+    },
+    {
+      "row": 6,
+      "col": 3,
+      "letter": "T"
+    },
+    {
+      "row": 6,
+      "col": 4,
+      "letter": "P"
+    },
+    {
+      "row": 6,
+      "col": 5,
+      "letter": "L"
+    },
+    {
+      "row": 6,
+      "col": 6,
+      "letter": "O"
+    },
+    {
+      "row": 6,
+      "col": 7,
+      "letter": "T"
+    },
+    {
+      "row": 6,
+      "col": 8,
+      "letter": "L"
+    },
+    {
+      "row": 6,
+      "col": 9,
+      "letter": "I"
+    },
+    {
+      "row": 6,
+      "col": 10,
+      "letter": "B"
+    },
+    {
+      "row": 7,
+      "col": 0,
+      "letter": "D",
+      "number": 9
+    },
+    {
+      "row": 7,
+      "col": 2,
+      "letter": "R"
+    },
+    {
+      "row": 7,
+      "col": 6,
+      "letter": "R"
+    },
+    {
+      "row": 8,
+      "col": 0,
+      "letter": "A"
+    },
+    {
+      "row": 8,
+      "col": 2,
+      "letter": "R"
+    },
+    {
+      "row": 8,
+      "col": 4,
+      "letter": "N",
+      "number": 10
+    },
+    {
+      "row": 8,
+      "col": 5,
+      "letter": "B"
+    },
+    {
+      "row": 8,
+      "col": 6,
+      "letter": "F"
+    },
+    {
+      "row": 8,
+      "col": 7,
+      "letter": "O"
+    },
+    {
+      "row": 8,
+      "col": 8,
+      "letter": "R"
+    },
+    {
+      "row": 8,
+      "col": 9,
+      "letter": "M"
+    },
+    {
+      "row": 8,
+      "col": 10,
+      "letter": "A"
+    },
+    {
+      "row": 8,
+      "col": 11,
+      "letter": "T"
+    },
+    {
+      "row": 9,
+      "col": 0,
+      "letter": "S",
+      "number": 11
+    },
+    {
+      "row": 9,
+      "col": 1,
+      "letter": "H"
+    },
+    {
+      "row": 9,
+      "col": 2,
+      "letter": "A"
+    },
+    {
+      "row": 9,
+      "col": 3,
+      "letter": "P"
+    },
+    {
+      "row": 9,
+      "col": 6,
+      "letter": "L"
+    },
+    {
+      "row": 10,
+      "col": 0,
+      "letter": "K"
+    },
+    {
+      "row": 10,
+      "col": 2,
+      "letter": "Y"
+    },
+    {
+      "row": 10,
+      "col": 4,
+      "letter": "P",
+      "number": 12
+    },
+    {
+      "row": 10,
+      "col": 5,
+      "letter": "L"
+    },
+    {
+      "row": 10,
+      "col": 6,
+      "letter": "O"
+    },
+    {
+      "row": 10,
+      "col": 7,
+      "letter": "T"
+    },
+    {
+      "row": 10,
+      "col": 8,
+      "letter": "N"
+    },
+    {
+      "row": 10,
+      "col": 9,
+      "letter": "I"
+    },
+    {
+      "row": 10,
+      "col": 10,
+      "letter": "N"
+    },
+    {
+      "row": 10,
+      "col": 11,
+      "letter": "E"
+    },
+    {
+      "row": 11,
+      "col": 6,
+      "letter": "W"
+    }
+  ],
+  "across": [
+    {
+      "number": 1,
+      "row": 0,
+      "col": 0,
+      "answer": "PATSY",
+      "clue": "A Python package for describing statistical models and for building design matrices.",
+      "name": "patsy"
+    },
+    {
+      "number": 3,
+      "row": 0,
+      "col": 6,
+      "answer": "NUMBA",
+      "clue": "compiling Python code using LLVM",
+      "name": "numba"
+    },
+    {
+      "number": 6,
+      "row": 3,
+      "col": 2,
+      "answer": "IPYKERNEL",
+      "clue": "IPython Kernel for Jupyter",
+      "name": "ipykernel"
+    },
+    {
+      "number": 8,
+      "row": 6,
+      "col": 1,
+      "answer": "MATPLOTLIB",
+      "clue": "Python plotting package",
+      "name": "matplotlib"
+    },
+    {
+      "number": 10,
+      "row": 8,
+      "col": 4,
+      "answer": "NBFORMAT",
+      "clue": "The Jupyter Notebook format",
+      "name": "nbformat"
+    },
+    {
+      "number": 11,
+      "row": 9,
+      "col": 0,
+      "answer": "SHAP",
+      "clue": "A unified approach to explain the output of any machine learning model.",
+      "name": "shap"
+    },
+    {
+      "number": 12,
+      "row": 10,
+      "col": 4,
+      "answer": "PLOTNINE",
+      "clue": "A Grammar of Graphics for Python",
+      "name": "plotnine"
+    }
+  ],
+  "down": [
+    {
+      "number": 1,
+      "row": 0,
+      "col": 0,
+      "answer": "PYMC",
+      "clue": "Probabilistic Programming in Python: Bayesian Modeling and Probabilistic Machine Learning with PyTensor",
+      "name": "pymc"
+    },
+    {
+      "number": 2,
+      "row": 0,
+      "col": 3,
+      "answer": "SCIPY",
+      "clue": "Fundamental algorithms for scientific computing in Python",
+      "name": "scipy"
+    },
+    {
+      "number": 4,
+      "row": 0,
+      "col": 9,
+      "answer": "BOKEH",
+      "clue": "Interactive plots and applications in the browser from Python",
+      "name": "bokeh"
+    },
+    {
+      "number": 5,
+      "row": 2,
+      "col": 6,
+      "answer": "TENSORFLOW",
+      "clue": "___ is an open source machine learning framework for everyone.",
+      "name": "tensorflow"
+    },
+    {
+      "number": 7,
+      "row": 5,
+      "col": 2,
+      "answer": "XARRAY",
+      "clue": "N-D labeled arrays and datasets in Python",
+      "name": "xarray"
+    },
+    {
+      "number": 9,
+      "row": 7,
+      "col": 0,
+      "answer": "DASK",
+      "clue": "Parallel PyData with Task Scheduling",
+      "name": "dask"
+    }
+  ]
+}

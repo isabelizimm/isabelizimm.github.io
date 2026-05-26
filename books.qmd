@@ -18,6 +18,7 @@ df = pl.read_parquet("https://github.com/isabelizimm/fable-collection/raw/refs/h
 
 ```{python}
 #| echo: false
+#| fig-format: png
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 from PIL import Image
@@ -69,12 +70,16 @@ for i, row in enumerate(recent_books.iter_rows(named=True)):
     # Get cover image - either from URL or local file
     cover_path = row['cover_image']
     if cover_path.startswith('http'):
-        # Download and display cover image from URL
         response = requests.get(cover_path)
         img = Image.open(BytesIO(response.content))
     else:
-        # Load local image file
         img = Image.open(cover_path)
+
+    # Convert to RGB PNG in memory so no raw JPEG bytes end up in figure output
+    buf = BytesIO()
+    img.convert("RGB").save(buf, format="PNG")
+    buf.seek(0)
+    img = Image.open(buf)
 
     # Position book
     x_pos = start_x + (i * book_spacing)
@@ -142,6 +147,112 @@ genre_data = (
         figure_size=(6, 4)
     )
 ).show()
+```
+
+### Genres: volume vs. enjoyment
+
+Right now, I'm trying to whittle down my TBR (to be read) list.
+The goal of this graph is to give a bit of info on how much I am enjoying certain genres, to see if I might want to dig into one more or less!
+
+```{python}
+# | echo: false
+import plotly.graph_objects as go
+
+genre_emoji = {
+    "Sci-Fi": "🚀",
+    "Fantasy": "🧙",
+    "Romance": "💕",
+    "Literary Fiction": "📖",
+    "Thrillers": "🔪",
+    "Historical Fiction": "🏛️",
+    "Mystery": "🔍",
+    "Horror": "👻",
+    "Biography": "🧑",
+    "Young Adult": "✨",
+    "Fiction": "📚",
+    "Politics": "🗳️",
+    "LGBTQ+": "🏳️‍🌈",
+    "History": "📜",
+    "Classics": "🏺",
+    "Personal Growth": "🌱",
+    "Children's Fiction": "🧸",
+}
+
+genre_cols = [f"genre_{i}" for i in range(1, 7)]
+
+genre_plot_data = (
+    df.select(["title", "rating"] + genre_cols)
+    .unpivot(
+        index=["title", "rating"],
+        on=genre_cols,
+        variable_name="genre_rank",
+        value_name="genre",
+    )
+    .filter(pl.col("genre").is_not_null() & (pl.col("genre") != ""))
+    .filter(pl.col("rating").is_not_null())
+    .group_by("genre")
+    .agg(
+        pl.len().alias("count"),
+        pl.col("rating").mean().round(2).alias("avg_rating"),
+    )
+    .filter(pl.col("count") >= 4)
+    .sort("avg_rating", descending=True)
+)
+
+counts = genre_plot_data["count"].to_list()
+ratings = genre_plot_data["avg_rating"].to_list()
+genres = genre_plot_data["genre"].to_list()
+emojis = [genre_emoji.get(g, "📚") for g in genres]
+
+fig_genre = go.Figure()
+
+# Emoji markers
+fig_genre.add_trace(go.Scatter(
+    x=counts,
+    y=ratings,
+    mode="text",
+    text=emojis,
+    textfont=dict(size=[max(16, c * 0.65) for c in counts]),
+    customdata=[[g, c, r] for g, c, r in zip(genres, counts, ratings)],
+    hovertemplate=(
+        "<b>%{customdata[0]}</b><br>"
+        "Books read: %{customdata[1]}<br>"
+        "Avg rating: %{customdata[2]:.2f}"
+        "<extra></extra>"
+    ),
+    showlegend=False,
+))
+
+# Genre name labels below each emoji
+fig_genre.add_trace(go.Scatter(
+    x=counts,
+    y=[r - 0.12 for r in ratings],
+    mode="text",
+    text=genres,
+    textfont=dict(
+        size=10,
+        color="#444",
+    ),
+    hoverinfo="skip",
+    showlegend=False,
+))
+
+fig_genre.update_layout(
+    xaxis=dict(
+        title="Books read",
+        showgrid=True,
+        gridcolor="#eee",
+    ),
+    yaxis=dict(
+        title="Average rating",
+        showgrid=True,
+        gridcolor="#eee",
+        range=[2.5, 5.2],
+    ),
+    template="simple_white"
+)
+
+fig_genre.show()
 ```
 
 ### Most read authors
@@ -244,12 +355,13 @@ I've sorted them here by highest-rated by the community to hopefully help you fi
 
 ```{python}
 #| echo: false
+#| include: false
 
 # table of 5* books
 from star_rating import create_star_rating
 
 top_rated = df.filter(
-    pl.col('my_rating') == 5.0,
+    pl.col('rating') == 5.0,
     pl.col('cover_image').is_not_null()
 ).select([
     'cover_image',

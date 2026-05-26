@@ -140,3 +140,7 @@ dmypy.json
 .Rproj.user
 
 **/*.quarto_ipynb
+
+# Crossword build artifacts (regenerable from scripts/)
+.cache/
+data/packages.json

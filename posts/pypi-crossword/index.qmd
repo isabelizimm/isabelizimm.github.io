@@ -1,0 +1,626 @@
+---
+title: Python data package crossword
+date: May 25, 2026
+description: Can you guess the Python package from its PyPI description?
+---
+
+Each word is a popular data or data-science-y Python package. 
+The clue is the one-line description available on [PyPI](https://pypi.org/). 
+See if you can guess your favorite packages!
+
+```{=html}
+<style>
+  .cw-wrap {
+    --cell: 38px;
+    --bg: #fdfdfa;
+    --grid-border: #1a1a1a;
+    --cell-bg: #ffffff;
+    --cell-blocked: #1a1a1a;
+    --hl-word: #fff2a8;
+    --hl-cell: #ffd84d;
+    --wrong: #ff8585;
+    --solved: #c2eabd;
+    --ink: #1a1a1a;
+    --muted: #555;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    max-width: 980px;
+    margin: 20px auto;
+  }
+  .cw-row {
+    display: flex;
+    flex-direction: row;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  @media (max-width: 760px) {
+    .cw-row { flex-direction: column; gap: 18px; }
+    .cw-wrap { --cell: 32px; }
+  }
+
+  .cw-grid-wrap { flex-shrink: 0; }
+  .cw-grid {
+    display: grid;
+    border: 2px solid var(--grid-border);
+    background: var(--grid-border);
+    gap: 1px;
+    width: max-content;
+  }
+  .cw-cell {
+    width: var(--cell);
+    height: var(--cell);
+    background: var(--cell-bg);
+    position: relative;
+    box-sizing: border-box;
+  }
+  .cw-cell.blocked { background: var(--cell-blocked); }
+  .cw-cell .num {
+    position: absolute;
+    top: 1px; left: 3px;
+    font-size: 10px;
+    color: var(--muted);
+    pointer-events: none;
+    font-weight: 600;
+  }
+  .cw-cell input {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    text-align: center;
+    font-size: calc(var(--cell) * 0.55);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-family: inherit;
+    color: var(--ink);
+    caret-color: transparent;
+    padding: 0;
+    outline: none;
+  }
+  .cw-cell input:focus { background: var(--hl-cell); }
+  .cw-cell.in-word input { background: var(--hl-word); }
+  .cw-cell.in-word input:focus { background: var(--hl-cell); }
+  .cw-cell.wrong input { background: var(--wrong) !important; }
+  .cw-cell.revealed input { color: #2a6f97; }
+
+  .cw-controls {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cw-controls button {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 7px 14px;
+    border: 1.5px solid var(--ink);
+    background: var(--cell-bg);
+    color: var(--ink);
+    cursor: pointer;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .cw-controls button:hover { background: var(--hl-word); }
+  .cw-controls button.primary { background: var(--ink); color: #fff; }
+  .cw-controls button.primary:hover { background: #333; }
+
+  .cw-message {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 14px;
+    min-height: 20px;
+  }
+  .cw-message.solved {
+    background: var(--solved);
+    border: 1.5px solid #4a8b3f;
+    font-weight: 600;
+  }
+  .cw-message.checked { background: #f3f3f3; color: var(--muted); }
+
+  .cw-clues {
+    flex: 1;
+    min-width: 280px;
+  }
+  .cw-clue-section { margin-bottom: 18px; }
+  .cw-clue-section h3 {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 8px 0;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 4px;
+  }
+  .cw-clue-list { list-style: none; padding: 0; margin: 0; }
+  .cw-clue-list li {
+    padding: 5px 8px;
+    cursor: pointer;
+    display: flex;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.35;
+    border-radius: 3px;
+  }
+  .cw-clue-list li:hover { background: #f0f0f0; }
+  .cw-clue-list li.active {
+    background: var(--hl-word);
+    font-weight: 500;
+  }
+  .cw-clue-list li.solved-clue { color: #888; text-decoration: line-through; }
+  .cw-clue-list .num {
+    font-weight: 700;
+    flex-shrink: 0;
+    min-width: 22px;
+    text-align: right;
+  }
+
+  .cw-finish {
+    margin-top: 22px;
+    padding: 22px 26px;
+    background: var(--solved);
+    border: 2px solid #4a8b3f;
+    border-radius: 6px;
+    box-shadow: 4px 4px 0 rgba(74, 139, 63, 0.25);
+  }
+  .cw-finish h3 {
+    margin: 0 0 6px 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #2c5a26;
+  }
+  .cw-finish p {
+    margin: 0 0 14px 0;
+    color: #355a30;
+    font-size: 14px;
+  }
+  .cw-finish-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 8px 18px;
+  }
+  .cw-finish-list li {
+    font-size: 14px;
+    line-height: 1.4;
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(74, 139, 63, 0.35);
+  }
+  .cw-finish-list a {
+    font-weight: 700;
+    color: #1f3d6b;
+    text-decoration: none;
+    border-bottom: 1.5px solid #1f3d6b;
+  }
+  .cw-finish-list a:hover { color: #c44569; border-bottom-color: #c44569; }
+  .cw-finish-list .desc { color: #355a30; }
+</style>
+
+<div class="cw-wrap">
+  <div class="cw-row">
+    <div class="cw-grid-wrap">
+      <div id="cwGrid" class="cw-grid" role="grid" aria-label="Crossword grid"></div>
+      <div class="cw-controls">
+        <button type="button" id="cwCheck" class="primary">check</button>
+        <button type="button" id="cwRevealLetter">reveal letter</button>
+        <button type="button" id="cwRevealWord">reveal word</button>
+        <button type="button" id="cwReset">reset</button>
+      </div>
+      <div id="cwMessage" class="cw-message" aria-live="polite"></div>
+      <div id="cwFinish" class="cw-finish" hidden>
+        <h3>nice — you found all 13 packages</h3>
+        <p>each clue was lifted straight from PyPI. go explore:</p>
+        <ul id="cwFinishList" class="cw-finish-list"></ul>
+      </div>
+    </div>
+    <div class="cw-clues">
+      <div class="cw-clue-section">
+        <h3>Across</h3>
+        <ul id="cwAcross" class="cw-clue-list"></ul>
+      </div>
+      <div class="cw-clue-section">
+        <h3>Down</h3>
+        <ul id="cwDown" class="cw-clue-list"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const PUZZLE = {"rows": 12, "cols": 12, "cells": [{"row": 0, "col": 0, "letter": "P", "number": 1}, {"row": 0, "col": 1, "letter": "A"}, {"row": 0, "col": 2, "letter": "T"}, {"row": 0, "col": 3, "letter": "S", "number": 2}, {"row": 0, "col": 4, "letter": "Y"}, {"row": 0, "col": 6, "letter": "N", "number": 3}, {"row": 0, "col": 7, "letter": "U"}, {"row": 0, "col": 8, "letter": "M"}, {"row": 0, "col": 9, "letter": "B", "number": 4}, {"row": 0, "col": 10, "letter": "A"}, {"row": 1, "col": 0, "letter": "Y"}, {"row": 1, "col": 3, "letter": "C"}, {"row": 1, "col": 9, "letter": "O"}, {"row": 2, "col": 0, "letter": "M"}, {"row": 2, "col": 3, "letter": "I"}, {"row": 2, "col": 6, "letter": "T", "number": 5}, {"row": 2, "col": 9, "letter": "K"}, {"row": 3, "col": 0, "letter": "C"}, {"row": 3, "col": 2, "letter": "I", "number": 6}, {"row": 3, "col": 3, "letter": "P"}, {"row": 3, "col": 4, "letter": "Y"}, {"row": 3, "col": 5, "letter": "K"}, {"row": 3, "col": 6, "letter": "E"}, {"row": 3, "col": 7, "letter": "R"}, {"row": 3, "col": 8, "letter": "N"}, {"row": 3, "col": 9, "letter": "E"}, {"row": 3, "col": 10, "letter": "L"}, {"row": 4, "col": 3, "letter": "Y"}, {"row": 4, "col": 6, "letter": "N"}, {"row": 4, "col": 9, "letter": "H"}, {"row": 5, "col": 2, "letter": "X", "number": 7}, {"row": 5, "col": 6, "letter": "S"}, {"row": 6, "col": 1, "letter": "M", "number": 8}, {"row": 6, "col": 2, "letter": "A"}, {"row": 6, "col": 3, "letter": "T"}, {"row": 6, "col": 4, "letter": "P"}, {"row": 6, "col": 5, "letter": "L"}, {"row": 6, "col": 6, "letter": "O"}, {"row": 6, "col": 7, "letter": "T"}, {"row": 6, "col": 8, "letter": "L"}, {"row": 6, "col": 9, "letter": "I"}, {"row": 6, "col": 10, "letter": "B"}, {"row": 7, "col": 0, "letter": "D", "number": 9}, {"row": 7, "col": 2, "letter": "R"}, {"row": 7, "col": 6, "letter": "R"}, {"row": 8, "col": 0, "letter": "A"}, {"row": 8, "col": 2, "letter": "R"}, {"row": 8, "col": 4, "letter": "N", "number": 10}, {"row": 8, "col": 5, "letter": "B"}, {"row": 8, "col": 6, "letter": "F"}, {"row": 8, "col": 7, "letter": "O"}, {"row": 8, "col": 8, "letter": "R"}, {"row": 8, "col": 9, "letter": "M"}, {"row": 8, "col": 10, "letter": "A"}, {"row": 8, "col": 11, "letter": "T"}, {"row": 9, "col": 0, "letter": "S", "number": 11}, {"row": 9, "col": 1, "letter": "H"}, {"row": 9, "col": 2, "letter": "A"}, {"row": 9, "col": 3, "letter": "P"}, {"row": 9, "col": 6, "letter": "L"}, {"row": 10, "col": 0, "letter": "K"}, {"row": 10, "col": 2, "letter": "Y"}, {"row": 10, "col": 4, "letter": "P", "number": 12}, {"row": 10, "col": 5, "letter": "L"}, {"row": 10, "col": 6, "letter": "O"}, {"row": 10, "col": 7, "letter": "T"}, {"row": 10, "col": 8, "letter": "N"}, {"row": 10, "col": 9, "letter": "I"}, {"row": 10, "col": 10, "letter": "N"}, {"row": 10, "col": 11, "letter": "E"}, {"row": 11, "col": 6, "letter": "W"}], "across": [{"number": 1, "row": 0, "col": 0, "answer": "PATSY", "clue": "A Python package for describing statistical models and for building design matrices.", "name": "patsy"}, {"number": 3, "row": 0, "col": 6, "answer": "NUMBA", "clue": "compiling Python code using LLVM", "name": "numba"}, {"number": 6, "row": 3, "col": 2, "answer": "IPYKERNEL", "clue": "IPython Kernel for Jupyter", "name": "ipykernel"}, {"number": 8, "row": 6, "col": 1, "answer": "MATPLOTLIB", "clue": "Python plotting package", "name": "matplotlib"}, {"number": 10, "row": 8, "col": 4, "answer": "NBFORMAT", "clue": "The Jupyter Notebook format", "name": "nbformat"}, {"number": 11, "row": 9, "col": 0, "answer": "SHAP", "clue": "A unified approach to explain the output of any machine learning model.", "name": "shap"}, {"number": 12, "row": 10, "col": 4, "answer": "PLOTNINE", "clue": "A Grammar of Graphics for Python", "name": "plotnine"}], "down": [{"number": 1, "row": 0, "col": 0, "answer": "PYMC", "clue": "Probabilistic Programming in Python: Bayesian Modeling and Probabilistic Machine Learning with PyTensor", "name": "pymc"}, {"number": 2, "row": 0, "col": 3, "answer": "SCIPY", "clue": "Fundamental algorithms for scientific computing in Python", "name": "scipy"}, {"number": 4, "row": 0, "col": 9, "answer": "BOKEH", "clue": "Interactive plots and applications in the browser from Python", "name": "bokeh"}, {"number": 5, "row": 2, "col": 6, "answer": "TENSORFLOW", "clue": "___ is an open source machine learning framework for everyone.", "name": "tensorflow"}, {"number": 7, "row": 5, "col": 2, "answer": "XARRAY", "clue": "N-D labeled arrays and datasets in Python", "name": "xarray"}, {"number": 9, "row": 7, "col": 0, "answer": "DASK", "clue": "Parallel PyData with Task Scheduling", "name": "dask"}]};
+
+  const rows = PUZZLE.rows, cols = PUZZLE.cols;
+  // cellMap[r][c] = {letter, number, inputEl, cellEl} or null if blocked
+  const cellMap = Array.from({length: rows}, () => Array(cols).fill(null));
+  for (const c of PUZZLE.cells) {
+    cellMap[c.row][c.col] = {
+      letter: c.letter,
+      number: c.number || null,
+      inputEl: null,
+      cellEl: null,
+      revealed: false,
+    };
+  }
+
+  // For each entry, compute the list of (r,c) cells it covers.
+  function expandEntry(entry, direction) {
+    const cells = [];
+    for (let i = 0; i < entry.answer.length; i++) {
+      const r = direction === 'across' ? entry.row : entry.row + i;
+      const c = direction === 'across' ? entry.col + i : entry.col;
+      cells.push([r, c]);
+    }
+    return cells;
+  }
+  const acrossEntries = PUZZLE.across.map(e => ({...e, dir: 'across', cells: expandEntry(e, 'across')}));
+  const downEntries = PUZZLE.down.map(e => ({...e, dir: 'down', cells: expandEntry(e, 'down')}));
+  const allEntries = acrossEntries.concat(downEntries);
+
+  // cellToEntries[r][c] = {across: entry|null, down: entry|null}
+  const cellToEntries = Array.from({length: rows}, () =>
+    Array.from({length: cols}, () => ({across: null, down: null})));
+  for (const e of acrossEntries) for (const [r, c] of e.cells) cellToEntries[r][c].across = e;
+  for (const e of downEntries) for (const [r, c] of e.cells) cellToEntries[r][c].down = e;
+
+  // Build grid DOM
+  const gridEl = document.getElementById('cwGrid');
+  gridEl.style.gridTemplateColumns = `repeat(${cols}, var(--cell))`;
+  gridEl.style.gridTemplateRows = `repeat(${rows}, var(--cell))`;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const cellInfo = cellMap[r][c];
+      const div = document.createElement('div');
+      div.className = 'cw-cell';
+      if (!cellInfo) {
+        div.classList.add('blocked');
+      } else {
+        if (cellInfo.number) {
+          const numSpan = document.createElement('span');
+          numSpan.className = 'num';
+          numSpan.textContent = cellInfo.number;
+          div.appendChild(numSpan);
+        }
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.maxLength = 1;
+        input.autocomplete = 'off';
+        input.autocapitalize = 'characters';
+        input.spellcheck = false;
+        input.dataset.r = r;
+        input.dataset.c = c;
+        div.appendChild(input);
+        cellInfo.inputEl = input;
+        cellInfo.cellEl = div;
+      }
+      gridEl.appendChild(div);
+    }
+  }
+
+  // State
+  let activeEntry = acrossEntries[0] || downEntries[0];
+  let activeCell = activeEntry ? activeEntry.cells[0] : null;
+
+  function clearHighlights() {
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const info = cellMap[r][c];
+        if (info) info.cellEl.classList.remove('in-word');
+      }
+    }
+    document.querySelectorAll('.cw-clue-list li').forEach(li => li.classList.remove('active'));
+  }
+  function highlightEntry(entry) {
+    if (!entry) return;
+    for (const [r, c] of entry.cells) {
+      cellMap[r][c].cellEl.classList.add('in-word');
+    }
+    const listId = entry.dir === 'across' ? 'cwAcross' : 'cwDown';
+    const li = document.querySelector(`#${listId} li[data-num="${entry.number}"]`);
+    if (li) li.classList.add('active');
+  }
+  function setActive(entry, cell) {
+    clearHighlights();
+    activeEntry = entry;
+    activeCell = cell;
+    highlightEntry(entry);
+    if (cell) {
+      const inp = cellMap[cell[0]][cell[1]].inputEl;
+      if (inp) inp.focus();
+    }
+  }
+
+  function pickEntryAtCell(r, c, preferDir) {
+    const entries = cellToEntries[r][c];
+    if (preferDir && entries[preferDir]) return entries[preferDir];
+    if (entries.across) return entries.across;
+    return entries.down;
+  }
+
+  // Build clue lists
+  function renderClueLists() {
+    const acrossUl = document.getElementById('cwAcross');
+    const downUl = document.getElementById('cwDown');
+    acrossUl.innerHTML = '';
+    downUl.innerHTML = '';
+    for (const list of [{el: acrossUl, items: acrossEntries}, {el: downUl, items: downEntries}]) {
+      for (const entry of list.items) {
+        const li = document.createElement('li');
+        li.dataset.num = entry.number;
+        li.dataset.dir = entry.dir;
+        li.innerHTML = `<span class="num">${entry.number}.</span><span class="text">${entry.clue}</span>`;
+        li.addEventListener('click', () => {
+          const firstEmpty = entry.cells.find(([r, c]) => !cellMap[r][c].inputEl.value);
+          const targetCell = firstEmpty || entry.cells[0];
+          setActive(entry, targetCell);
+        });
+        list.el.appendChild(li);
+      }
+    }
+  }
+  renderClueLists();
+
+  // Click handlers on inputs
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const info = cellMap[r][c];
+      if (!info) continue;
+      const inp = info.inputEl;
+      inp.addEventListener('focus', () => {
+        // If we're already in an active entry that covers this cell, keep it.
+        const inActive = activeEntry && activeEntry.cells.some(([rr, cc]) => rr === r && cc === c);
+        const entries = cellToEntries[r][c];
+        let next;
+        if (inActive) next = activeEntry;
+        else next = pickEntryAtCell(r, c, activeEntry ? activeEntry.dir : 'across');
+        activeCell = [r, c];
+        if (next !== activeEntry) {
+          activeEntry = next;
+          clearHighlights();
+          highlightEntry(next);
+        }
+      });
+      inp.addEventListener('click', () => {
+        // Toggle direction if both entries exist and we're already focused here.
+        const entries = cellToEntries[r][c];
+        if (entries.across && entries.down && activeCell && activeCell[0] === r && activeCell[1] === c) {
+          const newDir = activeEntry.dir === 'across' ? 'down' : 'across';
+          if (entries[newDir]) {
+            activeEntry = entries[newDir];
+            clearHighlights();
+            highlightEntry(activeEntry);
+          }
+        }
+      });
+      inp.addEventListener('keydown', (ev) => handleKey(ev, r, c));
+      inp.addEventListener('input', (ev) => handleInput(ev, r, c));
+    }
+  }
+
+  function moveInActiveEntry(r, c, delta) {
+    if (!activeEntry) return;
+    const idx = activeEntry.cells.findIndex(([rr, cc]) => rr === r && cc === c);
+    if (idx < 0) return;
+    const next = activeEntry.cells[idx + delta];
+    if (next) {
+      activeCell = next;
+      cellMap[next[0]][next[1]].inputEl.focus();
+    }
+  }
+
+  function handleInput(ev, r, c) {
+    const v = ev.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(-1);
+    ev.target.value = v;
+    cellMap[r][c].cellEl.classList.remove('wrong');
+    cellMap[r][c].cellEl.classList.remove('revealed');
+    if (v) moveInActiveEntry(r, c, 1);
+    checkSolved();
+  }
+
+  function handleKey(ev, r, c) {
+    const key = ev.key;
+    // Single letter typed in a cell that already has a letter: clear first so the new letter takes its place.
+    if (key.length === 1 && /^[a-zA-Z]$/.test(key) && ev.target.value) {
+      ev.target.value = '';
+      cellMap[r][c].cellEl.classList.remove('wrong', 'revealed');
+      cellMap[r][c].revealed = false;
+    }
+    if (key === 'Backspace') {
+      if (ev.target.value === '') {
+        moveInActiveEntry(r, c, -1);
+        ev.preventDefault();
+      }
+      cellMap[r][c].cellEl.classList.remove('wrong');
+      return;
+    }
+    if (key === 'ArrowLeft')  { ev.preventDefault(); navigate(r, c, 0, -1); return; }
+    if (key === 'ArrowRight') { ev.preventDefault(); navigate(r, c, 0, +1); return; }
+    if (key === 'ArrowUp')    { ev.preventDefault(); navigate(r, c, -1, 0); return; }
+    if (key === 'ArrowDown')  { ev.preventDefault(); navigate(r, c, +1, 0); return; }
+    if (key === 'Tab') {
+      ev.preventDefault();
+      const dir = ev.shiftKey ? -1 : 1;
+      jumpToEntry(dir);
+      return;
+    }
+    if (key === ' ') {
+      // Space toggles direction at current cell
+      ev.preventDefault();
+      const entries = cellToEntries[r][c];
+      const newDir = activeEntry && activeEntry.dir === 'across' ? 'down' : 'across';
+      if (entries[newDir]) {
+        activeEntry = entries[newDir];
+        clearHighlights();
+        highlightEntry(activeEntry);
+      }
+      return;
+    }
+  }
+
+  function navigate(r, c, dr, dc) {
+    let nr = r + dr, nc = c + dc;
+    while (nr >= 0 && nr < rows && nc >= 0 && nc < cols) {
+      if (cellMap[nr][nc]) {
+        // Switch active entry to match move direction if possible
+        const wantDir = (dr !== 0) ? 'down' : 'across';
+        const entries = cellToEntries[nr][nc];
+        if (entries[wantDir]) {
+          activeEntry = entries[wantDir];
+          clearHighlights();
+          highlightEntry(activeEntry);
+        }
+        activeCell = [nr, nc];
+        cellMap[nr][nc].inputEl.focus();
+        return;
+      }
+      nr += dr; nc += dc;
+    }
+  }
+
+  function jumpToEntry(direction) {
+    const idx = allEntries.indexOf(activeEntry);
+    const next = allEntries[(idx + direction + allEntries.length) % allEntries.length];
+    const firstEmpty = next.cells.find(([rr, cc]) => !cellMap[rr][cc].inputEl.value);
+    setActive(next, firstEmpty || next.cells[0]);
+  }
+
+  // Buttons
+  function check() {
+    let anyWrong = false;
+    let filled = 0;
+    let total = 0;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const info = cellMap[r][c];
+        if (!info) continue;
+        total++;
+        const v = info.inputEl.value.toUpperCase();
+        if (v) filled++;
+        if (v && v !== info.letter) {
+          info.cellEl.classList.add('wrong');
+          anyWrong = true;
+        }
+      }
+    }
+    const msg = document.getElementById('cwMessage');
+    if (filled === 0) {
+      msg.className = 'cw-message checked';
+      msg.textContent = 'nothing typed yet';
+    } else if (anyWrong) {
+      msg.className = 'cw-message checked';
+      msg.textContent = 'some cells are wrong (highlighted)';
+    } else if (filled === total) {
+      msg.className = 'cw-message solved';
+      msg.textContent = 'solved!';
+    } else {
+      msg.className = 'cw-message checked';
+      msg.textContent = `${filled} of ${total} cells filled, all correct so far`;
+    }
+    setTimeout(() => {
+      document.querySelectorAll('.cw-cell.wrong').forEach(el => el.classList.remove('wrong'));
+    }, 1800);
+  }
+
+  function revealLetter() {
+    if (!activeCell) return;
+    const [r, c] = activeCell;
+    const info = cellMap[r][c];
+    info.inputEl.value = info.letter;
+    info.cellEl.classList.add('revealed');
+    info.revealed = true;
+    moveInActiveEntry(r, c, 1);
+    checkSolved();
+  }
+  function revealWord() {
+    if (!activeEntry) return;
+    for (const [r, c] of activeEntry.cells) {
+      const info = cellMap[r][c];
+      info.inputEl.value = info.letter;
+      info.cellEl.classList.add('revealed');
+      info.revealed = true;
+    }
+    checkSolved();
+  }
+  function reset() {
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const info = cellMap[r][c];
+        if (!info) continue;
+        info.inputEl.value = '';
+        info.cellEl.classList.remove('wrong', 'revealed');
+        info.revealed = false;
+      }
+    }
+    document.querySelectorAll('.cw-clue-list li.solved-clue').forEach(li => li.classList.remove('solved-clue'));
+    const msg = document.getElementById('cwMessage');
+    msg.className = 'cw-message';
+    msg.textContent = '';
+    document.getElementById('cwFinish').hidden = true;
+  }
+
+  function checkSolved() {
+    let allCorrect = true;
+    let anyEmpty = false;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const info = cellMap[r][c];
+        if (!info) continue;
+        const v = info.inputEl.value.toUpperCase();
+        if (!v) { anyEmpty = true; allCorrect = false; }
+        else if (v !== info.letter) allCorrect = false;
+      }
+    }
+    // Mark fully-correct entries with strikethrough
+    for (const entry of allEntries) {
+      const correct = entry.cells.every(([r, c]) =>
+        (cellMap[r][c].inputEl.value || '').toUpperCase() === cellMap[r][c].letter);
+      const listId = entry.dir === 'across' ? 'cwAcross' : 'cwDown';
+      const li = document.querySelector(`#${listId} li[data-num="${entry.number}"]`);
+      if (li) li.classList.toggle('solved-clue', correct);
+    }
+    if (allCorrect && !anyEmpty) {
+      const msg = document.getElementById('cwMessage');
+      msg.className = 'cw-message solved';
+      msg.textContent = 'solved! nice work.';
+      showFinishCard();
+    }
+  }
+
+  function showFinishCard() {
+    const card = document.getElementById('cwFinish');
+    if (!card.hidden) return;
+    const listEl = document.getElementById('cwFinishList');
+    listEl.innerHTML = '';
+    const entries = allEntries.slice().sort((a, b) => a.name.localeCompare(b.name));
+    for (const e of entries) {
+      const li = document.createElement('li');
+      const url = `https://pypi.org/project/${encodeURIComponent(e.name)}/`;
+      const desc = e.clue.replace(/___/g, e.name);
+      const a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = e.name;
+      li.appendChild(a);
+      li.appendChild(document.createTextNode(' — '));
+      const descSpan = document.createElement('span');
+      descSpan.className = 'desc';
+      descSpan.textContent = desc;
+      li.appendChild(descSpan);
+      listEl.appendChild(li);
+    }
+    card.hidden = false;
+  }
+
+  document.getElementById('cwCheck').addEventListener('click', check);
+  document.getElementById('cwRevealLetter').addEventListener('click', revealLetter);
+  document.getElementById('cwRevealWord').addEventListener('click', revealWord);
+  document.getElementById('cwReset').addEventListener('click', reset);
+
+  // Initial selection
+  if (activeEntry) setActive(activeEntry, activeEntry.cells[0]);
+})();
+</script>
+```
