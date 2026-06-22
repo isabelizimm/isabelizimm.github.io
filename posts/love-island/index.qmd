@@ -40,7 +40,6 @@ MIXED_COLOR = "#FFE66D"   # golden yellow
 li_theme = (
     theme_minimal()
     + theme(
-        figure_size=(9, 5.5),
         panel_grid_major=element_line(color="#E8DDD0", size=0.5),
         panel_grid_minor=element_blank(),
         axis_text=element_text(size=10, color="#6B4F4F"),
@@ -292,7 +291,7 @@ result = Image.alpha_composite(result, confessional)
 
 result.convert("RGB").save("confessional_plot.png")
 
-fig, ax = plt.subplots(figsize=(12, 8))
+fig, ax = plt.subplots()
 ax.imshow(result)
 ax.axis("off")
 plt.tight_layout(pad=0)
