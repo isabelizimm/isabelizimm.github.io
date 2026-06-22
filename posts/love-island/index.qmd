@@ -1,0 +1,302 @@
+---
+title: "Do OGs or Bombshells win Love Island?"
+date: today
+format:
+  html:
+    toc: true
+    theme: cosmo
+execute:
+  warning: false
+  echo: false
+---
+
+```{python}
+#| label: setup
+#| message: false
+
+import os
+import tempfile
+import polars as pl
+import numpy as np
+import matplotlib.pyplot as plt
+from PIL import Image
+from plotnine import *
+```
+
+```{python}
+#| label: data-load
+
+df = pl.read_parquet("https://github.com/isabelizimm/love-island-data/raw/refs/heads/main/data/love_island_contestants.parquet")
+```
+
+```{python}
+#| label: theme
+
+# Love Island color palette
+OG_COLOR    = "#FF6B9D"   # hot pink
+BOMB_COLOR  = "#4ECDC4"   # teal
+MIXED_COLOR = "#FFE66D"   # golden yellow
+
+li_theme = (
+    theme_minimal()
+    + theme(
+        figure_size=(9, 5.5),
+        panel_grid_major=element_line(color="#E8DDD0", size=0.5),
+        panel_grid_minor=element_blank(),
+        axis_text=element_text(size=10, color="#6B4F4F"),
+        axis_title=element_text(size=11, color="#6B4F4F"),
+        plot_title=element_text(size=14, color="#3D2B2B", face="bold"),
+        plot_subtitle=element_text(size=10, color="#8B6B6B"),
+        legend_title=element_blank(),
+        legend_text=element_text(size=10, color="#6B4F4F"),
+    )
+)
+```
+
+```{python}
+#| label: data-prep
+
+placement_order = ["Winner", "Runner-up", "Third place", "Fourth place", "Dumped"]
+
+df = df.with_columns(
+    pl.col("status")
+    .str.to_titlecase()
+    .str.replace("Runner-Up", "Runner-up")
+    .str.replace("Third Place", "Third place")
+    .str.replace("Fourth Place", "Fourth place")
+    .alias("status_clean")
+)
+```
+
+The dataset covers contestants from Love Island Australia, UK, and USA across multiple seasons. Each row is one contestant, with their entry day, exit day, and final placement. Contestants are labeled either **OG** (original islanders, present from day one) or **Bombshell** (latecomers who enter mid-season to shake things up).
+
+The central question: does it actually matter when you walk through those villa doors?
+
+## Do OGs or Bombshells place higher?
+
+### As individuals
+
+The most direct way to look at this is to ask: of all the OGs across every season, what share ended up winning? What share were runners-up? And how does that compare to bombshells?
+
+```{python}
+#| label: fig-individual-rate
+#| fig-cap: "Proportion of OGs and Bombshells reaching each placement tier."
+
+plot_df = (
+    df
+    .filter(pl.col("status_clean").is_in(placement_order))
+    .group_by("og_or_bombshell", "status_clean")
+    .agg(pl.len().alias("n"))
+    .with_columns(
+        (pl.col("n") / pl.col("n").sum().over("og_or_bombshell")).alias("prop")
+    )
+    .with_columns(pl.col("status_clean").cast(pl.Enum(placement_order)))
+    .sort("og_or_bombshell", "status_clean")
+)
+
+p1 = (
+    ggplot(plot_df, aes(x="status_clean", y="prop", fill="og_or_bombshell"))
+    + geom_col(position="dodge", width=0.65)
+    + scale_y_continuous(labels=lambda l: [f"{v:.0%}" for v in l])
+    + scale_fill_manual(values={"OG": OG_COLOR, "Bombshell": BOMB_COLOR})
+    + labs(
+        title="OGs reach the final far more often than Bombshells",
+        subtitle="% of each group reaching each placement tier",
+        x=None,
+        y="% of group",
+    )
+    + li_theme
+)
+
+p1
+```
+
+The OG advantage is hard to miss. A much larger share of original islanders make it to the winner and runner-up spots compared to bombshells, while bombshells are dramatically over-represented among the dumped. This alone might just reflect that OGs have more time in the villa — but the gap at the very top is still striking even after accounting for that.
+
+### Who's in the room?
+
+Another way to frame this: look at the *composition* of each placement tier. If bombshells were equally competitive, you'd expect them to make up a meaningful share of winners — but do they?
+
+```{python}
+#| label: fig-composition
+#| fig-cap: "Share of OG vs Bombshell contestants within each placement tier."
+
+comp_df = (
+    df
+    .filter(pl.col("status_clean").is_in(placement_order))
+    .group_by("og_or_bombshell", "status_clean")
+    .agg(pl.len().alias("n"))
+    .with_columns(
+        (pl.col("n") / pl.col("n").sum().over("status_clean")).alias("share_within_status")
+    )
+    .with_columns(pl.col("status_clean").cast(pl.Enum(placement_order)))
+    .sort("status_clean")
+)
+
+p2 = (
+    ggplot(comp_df, aes(x="status_clean", y="share_within_status", fill="og_or_bombshell"))
+    + geom_col(width=0.65)
+    + geom_hline(yintercept=0.5, linetype="dashed", color="white", size=0.9, alpha=0.8)
+    + scale_y_continuous(labels=lambda l: [f"{v:.0%}" for v in l])
+    + scale_fill_manual(values={"OG": OG_COLOR, "Bombshell": BOMB_COLOR})
+    + labs(
+        title="OGs make up the majority of winners & runner-ups",
+        subtitle="Share of OG vs Bombshell within each placement tier",
+        x=None,
+        y="Share within placement",
+    )
+    + li_theme
+)
+
+p2
+```
+
+The dashed line marks a 50/50 split. For every placement tier except "Dumped," OGs hold the majority — and that majority gets more pronounced the higher you go. Winners and runners-up are overwhelmingly OG. The "Dumped" category flips, with bombshells making up a greater share, which makes sense given that many bombshells enter and exit quickly without ever threatening the top spots.
+
+## Has the OG advantage changed over time?
+
+Shows are always tinkering with their formats. Has the bombshell strategy gotten more effective over the years, or has the OG advantage held steady?
+
+```{python}
+#| label: fig-win-rate-by-season
+#| fig-cap: "OG and Bombshell finalist rates by season, with lines connecting each season."
+
+win_rate = (
+    df
+    .filter(
+        ((pl.col("country") == "USA") & (pl.col("season") < 8))
+        | ((pl.col("country") == "UK") & (pl.col("season") < 13))
+        | (pl.col("country") == "Australia")
+    )
+    .group_by("country", "season", "og_or_bombshell")
+    .agg(
+        pl.col("status_clean")
+        .is_in(["Winner", "Runner-up", "Third place", "Fourth place"])
+        .sum()
+        .alias("finalists"),
+        pl.len().alias("total"),
+    )
+    .with_columns(
+        (pl.col("finalists") / pl.col("total")).alias("win_rate")
+    )
+    .sort("country", "season", "og_or_bombshell")
+)
+
+p_seasons = (
+    ggplot(win_rate, aes(x="season", y="win_rate", color="og_or_bombshell", group="og_or_bombshell"))
+    + geom_line()
+    + facet_wrap("~country", scales="free_x")
+    + scale_x_continuous(breaks=lambda x: [int(v) for v in range(int(x[0]) + 1, int(x[1]) + 1, 2)])
+    + scale_y_continuous(labels=lambda l: [f"{v:.0%}" for v in l])
+    + scale_color_manual(values={"OG": OG_COLOR, "Bombshell": BOMB_COLOR})
+    + labs(
+        title="OG finalist rates are declining in the UK and USA",
+        subtitle="Finalist rate per season (% of group who reached the top four).",
+        x="Season",
+        y="Finalist rate",
+        color=None,
+    )
+    + li_theme
+    + theme(figure_size=(10, 4.5))
+)
+
+p_seasons
+```
+
+There's a lot of season-to-season noise here, so don't read too much into individual wiggles. The broader pattern for the UK and USA does suggest the OG advantage may be softening over time — more recent seasons show the lines converging. Australia, with fewer seasons in the data, is harder to read. Whether this reflects intentional format changes (more strategic bombshell casting?) or just natural variation is an open question.
+
+## What about couples?
+
+Love Island is ultimately a couples competition. So far we've looked at individuals, but the real unit of competition is the pairing. Let's classify each finalist couple as **Both OG**, **Both Bombshell**, or **Mixed**, and see which type tends to win.
+
+```{python}
+#| label: fig-couples
+#| fig-cap: "Couple composition (Both OG / Mixed / Both Bombshell) at each placement tier."
+
+couple_placement_order = ["Winner", "Runner-up", "Third place", "Fourth place"]
+couple_order = ["Both OG", "Mixed", "Both Bombshell"]
+
+couple_types = (
+    df
+    .filter(pl.col("status_clean").is_in(couple_placement_order))
+    .group_by("country", "season", "status_clean")
+    .agg(pl.col("og_or_bombshell").sort().alias("types"))
+    .with_columns(
+        pl.when(pl.col("types").list.eval(pl.element().n_unique()).list.first() == 1)
+        .then(
+            pl.when(pl.col("types").list.first() == "OG")
+            .then(pl.lit("Both OG"))
+            .otherwise(pl.lit("Both Bombshell"))
+        )
+        .otherwise(pl.lit("Mixed"))
+        .alias("couple_type")
+    )
+    .group_by("status_clean", "couple_type")
+    .agg(pl.len().alias("n"))
+    .with_columns(
+        pl.col("status_clean").cast(pl.Enum(couple_placement_order)),
+        pl.col("couple_type").cast(pl.Enum(couple_order)),
+    )
+    .sort("status_clean", "couple_type")
+)
+
+p3 = (
+    ggplot(couple_types, aes(x="status_clean", y="n", fill="couple_type"))
+    + geom_col(position="fill", width=0.65)
+    + geom_hline(yintercept=0.5, linetype="dashed", color="white", size=0.9, alpha=0.8)
+    + scale_y_continuous(labels=lambda l: [f"{v:.0%}" for v in l])
+    + scale_fill_manual(
+        values={"Both OG": OG_COLOR, "Mixed": MIXED_COLOR, "Both Bombshell": BOMB_COLOR}
+    )
+    + labs(
+        title="OG couples dominate the top spots",
+        subtitle="Composition of couples at each placement",
+        x=None,
+        y=None,
+    )
+    + li_theme
+)
+```
+
+```{python}
+#| label: fig-couples-confessional
+#| fig-cap: "Couple composition displayed inside the Love Island confessional frame."
+
+confessional = Image.open("confessional.png").convert("RGBA")
+conf_arr = np.array(confessional)
+
+# Detect the transparent screen cutout
+alpha_channel = conf_arr[:, :, 3]
+transparent_mask = alpha_channel == 0
+rows = np.any(transparent_mask, axis=1)
+cols = np.any(transparent_mask, axis=0)
+rmin, rmax = np.where(rows)[0][[0, -1]]
+cmin, cmax = np.where(cols)[0][[0, -1]]
+screen_w, screen_h = cmax - cmin, rmax - rmin
+
+# Save plot sized to fit the screen cutout
+with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tmp:
+    tmp_path = tmp.name
+
+p3_sized = p3 + theme(figure_size=(screen_w / 150, screen_h / 150))
+p3_sized.save(tmp_path, dpi=150, verbose=False)
+
+# Resize plot and composite behind the confessional frame
+plot_img = Image.open(tmp_path).convert("RGBA")
+os.unlink(tmp_path)
+plot_resized = plot_img.resize((screen_w, screen_h), Image.LANCZOS)
+
+result = Image.new("RGBA", confessional.size, (255, 255, 255, 255))
+result.paste(plot_resized, (cmin, rmin))
+result = Image.alpha_composite(result, confessional)
+
+result.convert("RGB").save("confessional_plot.png")
+
+fig, ax = plt.subplots(figsize=(12, 8))
+ax.imshow(result)
+ax.axis("off")
+plt.tight_layout(pad=0)
+plt.show()
+```
+
+The couple-level view reinforces everything we saw with individuals. Both-OG couples make up a majority of winners and runners-up. Mixed couples (one OG, one bombshell) do appear in the finals, but both-bombshell couples at the very top are rare. If you walk into the villa on day one and find your person early, the data suggest that's still the most reliable path to the final.

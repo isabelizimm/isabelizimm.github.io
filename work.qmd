@@ -4,7 +4,7 @@
 - [`vetiver`](https://github.com/rstudio/vetiver-python), Python package. MLOps framework for versioning, deploying, and monitoring models. Creator, maintainer. 2021-present.
 - [`pins`](https://github.com/rstudio/pins-python), Python package.  Publish data, models, and other Python objects to different backends. Maintainer. 2023-present.
 - [`paintnine`](https://github.com/isabelizimm/paintnine), Python package. Make abstract art based off of [`plotnine`](https://plotnine.org/). Creator. 2022.
-- [pyOpenSci](https://www.pyopensci.org/), Open source organization. Review and guide others through peer-reviewing Python packages. Editor emeritus and reviewer, 2023-2025. Editor-in-Chief Emeritus, Winter 2024.
+- [pyOpenSci](https://www.pyopensci.org/), Open source organization. Review and guide others through peer-reviewing Python packages. Editor emeritus and reviewer, 2023-2025. Editor-in-Chief Emeritus, Winter 2024. [List of reviews I've participated in.](https://github.com/pyOpenSci/software-submission/issues?q=is:issue%20isabelizimm)
 - Other contributions to projects such as Cline, `plotnine`, `great-tables`, and more. [See my GitHub](https://github.com/isabelizimm).
 
 #### Conference talks
