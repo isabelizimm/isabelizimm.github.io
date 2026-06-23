@@ -21,10 +21,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 from PIL import Image
 from plotnine import *
-```
-
-```{python}
-#| label: data-load
 
 df = pl.read_parquet("https://github.com/isabelizimm/love-island-data/raw/refs/heads/main/data/love_island_contestants.parquet")
 ```
@@ -67,7 +63,9 @@ df = df.with_columns(
 )
 ```
 
-The dataset covers contestants from Love Island Australia, UK, and USA across multiple seasons. Each row is one contestant, with their entry day, exit day, and final placement. Contestants are labeled either **OG** (original islanders, present from day one) or **Bombshell** (latecomers who enter mid-season to shake things up).
+The dataset covers contestants from Love Island Australia, UK, and USA across multiple seasons. 
+Each row is one contestant, with their entry day, exit day, and final placement. 
+Contestants are labeled either **OG** (original islanders, present from day one) or **Bombshell** (latecomers who enter mid-season to shake things up).
 
 The central question: does it actually matter when you walk through those villa doors?
 
@@ -75,7 +73,9 @@ The central question: does it actually matter when you walk through those villa 
 
 ### As individuals
 
-The most direct way to look at this is to ask: of all the OGs across every season, what share ended up winning? What share were runners-up? And how does that compare to bombshells?
+The most direct way to look at this is to ask: of all the OGs across every season, what share ended up winning? 
+What share were runners-up? 
+And how does that compare to bombshells?
 
 ```{python}
 #| label: fig-individual-rate
@@ -110,11 +110,22 @@ p1 = (
 p1
 ```
 
-The OG advantage is hard to miss. A much larger share of original islanders make it to the winner and runner-up spots compared to bombshells, while bombshells are dramatically over-represented among the dumped. This alone might just reflect that OGs have more time in the villa — but the gap at the very top is still striking even after accounting for that.
+
+```{python}
+bombshell_count = len(df.filter(pl.col('og_or_bombshell') == 'Bombshell'))
+og_count = len(df.filter(pl.col('og_or_bombshell') == 'OG'))
+```
+
+The OG advantage is hard to miss. 
+A much larger share of original islanders make it to the winner and runner-up spots compared to bombshells, while bombshells are dramatically over-represented among the dumped. 
+It's important to keep in mind though, that there are more bombshells (`{python} bombshell_count`) than OGs (`{python} og_count`).
+This might just reflect that OGs have more time in the villa and are given longer time to build a relationship with the audience and each other.
+However, the gap at the very top is still striking.
 
 ### Who's in the room?
 
-Another way to frame this: look at the *composition* of each placement tier. If bombshells were equally competitive, you'd expect them to make up a meaningful share of winners — but do they?
+Another way to frame this: let's look at the *composition* of each placement tier. 
+If bombshells were equally competitive, you'd expect them to make up a meaningful share of winners.
 
 ```{python}
 #| label: fig-composition
@@ -150,11 +161,15 @@ p2 = (
 p2
 ```
 
-The dashed line marks a 50/50 split. For every placement tier except "Dumped," OGs hold the majority — and that majority gets more pronounced the higher you go. Winners and runners-up are overwhelmingly OG. The "Dumped" category flips, with bombshells making up a greater share, which makes sense given that many bombshells enter and exit quickly without ever threatening the top spots.
+The dashed line marks a 50/50 split. 
+For every placement tier except "Dumped," OGs hold the majority.
+That majority tends to be more pronounced the higher you go. 
+Winners and runners-up are more OG.
 
 ## Has the OG advantage changed over time?
 
-Shows are always tinkering with their formats. Has the bombshell strategy gotten more effective over the years, or has the OG advantage held steady?
+Shows are always tinkering with their formats. 
+Has the bombshell strategy gotten more effective over the years, or has the OG advantage held steady?
 
 ```{python}
 #| label: fig-win-rate-by-season
@@ -202,11 +217,16 @@ p_seasons = (
 p_seasons
 ```
 
-There's a lot of season-to-season noise here, so don't read too much into individual wiggles. The broader pattern for the UK and USA does suggest the OG advantage may be softening over time — more recent seasons show the lines converging. Australia, with fewer seasons in the data, is harder to read. Whether this reflects intentional format changes (more strategic bombshell casting?) or just natural variation is an open question.
+There's a lot of season-to-season noise here, so I'll try to not read too much into individual wiggles. 
+The broader pattern for the UK and USA does suggest the OG advantage may be softening over time, with more recent seasons show the lines might be converging. 
+Australia, with fewer seasons in the data, is harder to read. 
+Whether this reflects intentional format changes (more strategic bombshell casting? more bombshells? Casa Amor changes?) or just natural variation is an open question.
 
 ## What about couples?
 
-Love Island is ultimately a couples competition. So far we've looked at individuals, but the real unit of competition is the pairing. Let's classify each finalist couple as **Both OG**, **Both Bombshell**, or **Mixed**, and see which type tends to win.
+Love Island is ultimately a couples competition. 
+So far we've looked at individuals, but the real unit of competition is the pairing. 
+Let's classify each finalist couple as **Both OG**, **Both Bombshell**, or **Mixed**, and see which type tends to win.
 
 ```{python}
 #| label: fig-couples
@@ -250,8 +270,8 @@ p3 = (
     + labs(
         title="OG couples dominate the top spots",
         subtitle="Composition of couples at each placement",
-        x=None,
-        y=None,
+        x='',
+        y='',
     )
     + li_theme
 )
@@ -294,8 +314,10 @@ result.convert("RGB").save("confessional_plot.png")
 fig, ax = plt.subplots()
 ax.imshow(result)
 ax.axis("off")
-plt.tight_layout(pad=0)
 plt.show()
 ```
 
-The couple-level view reinforces everything we saw with individuals. Both-OG couples make up a majority of winners and runners-up. Mixed couples (one OG, one bombshell) do appear in the finals, but both-bombshell couples at the very top are rare. If you walk into the villa on day one and find your person early, the data suggest that's still the most reliable path to the final.
+The couple-level view reinforces everything we saw with individuals. 
+Both-OG couples make up a good share of winners and runners-up. 
+Mixed couples (one OG, one bombshell) do appear in the finals as well, but both-bombshell couples at the very top are rare. 
+If you walk into the villa on day one and find your person early, the data suggest that's still the most reliable path to the final.
