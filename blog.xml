@@ -9,8 +9,8 @@
 <link>https://isabelizimm.me/blog.html</link>
 <atom:link href="https://isabelizimm.me/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Isabel Zimmerman&#39;s personal blog</description>
-<generator>quarto-1.9.38</generator>
-<lastBuildDate>Tue, 23 Jun 2026 00:00:00 GMT</lastBuildDate>
+<generator>quarto-1.10.18</generator>
+<lastBuildDate>Tue, 04 Aug 2026 00:00:00 GMT</lastBuildDate>
 <item>
   <title>Do OGs or Bombshells win Love Island?</title>
   <link>https://isabelizimm.me/posts/love-island/</link>
@@ -26,12 +26,12 @@
 <section id="as-individuals" class="level3">
 <h3 class="anchored" data-anchor-id="as-individuals">As individuals</h3>
 <p>The most direct way to look at this is to ask: of all the OGs across every season, what share ended up winning? What share were runners-up? And how does that compare to bombshells?</p>
-<div id="cell-fig-individual-rate" class="cell" data-execution_count="4">
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div id="cell-fig-individual-rate" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="5">
 <div id="fig-individual-rate" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-individual-rate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://isabelizimm.me/posts/love-island/index_files/figure-html/fig-individual-rate-output-1.png" width="672" height="480" class="figure-img">
+<img src="https://isabelizimm.me/posts/love-island/index_files/figure-html/fig-individual-rate-output-1.png" width="864" height="528" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-individual-rate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Proportion of OGs and Bombshells reaching each placement tier.
@@ -40,17 +40,17 @@ Figure&nbsp;1: Proportion of OGs and Bombshells reaching each placement tier.
 </div>
 </div>
 </div>
-<p>The OG advantage is hard to miss. A much larger share of original islanders make it to the winner and runner-up spots compared to bombshells, while bombshells are dramatically over-represented among the dumped. It’s important to keep in mind though, that there are more bombshells (541) than OGs (310). This might just reflect that OGs have more time in the villa and are given longer time to build a relationship with the audience and each other. However, the gap at the very top is still striking.</p>
+<p>The OG advantage is hard to miss. A much larger share of original islanders make it to the winner and runner-up spots compared to bombshells, while bombshells are dramatically over-represented among the dumped. This alone might just reflect that OGs have more time in the villa — but the gap at the very top is still striking even after accounting for that.</p>
 </section>
 <section id="whos-in-the-room" class="level3">
 <h3 class="anchored" data-anchor-id="whos-in-the-room">Who’s in the room?</h3>
-<p>Another way to frame this: let’s look at the <em>composition</em> of each placement tier. If bombshells were equally competitive, you’d expect them to make up a meaningful share of winners.</p>
+<p>Another way to frame this: look at the <em>composition</em> of each placement tier. If bombshells were equally competitive, you’d expect them to make up a meaningful share of winners — but do they?</p>
 <div id="cell-fig-composition" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display" data-execution_count="6">
 <div id="fig-composition" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-composition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://isabelizimm.me/posts/love-island/index_files/figure-html/fig-composition-output-1.png" width="672" height="480" class="figure-img">
+<img src="https://isabelizimm.me/posts/love-island/index_files/figure-html/fig-composition-output-1.png" width="864" height="528" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-composition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: Share of OG vs Bombshell contestants within each placement tier.
@@ -59,7 +59,7 @@ Figure&nbsp;2: Share of OG vs Bombshell contestants within each placement tier.
 </div>
 </div>
 </div>
-<p>The dashed line marks a 50/50 split. For every placement tier except “Dumped,” OGs hold the majority. That majority tends to be more pronounced the higher you go. Winners and runners-up are more OG.</p>
+<p>The dashed line marks a 50/50 split. For every placement tier except “Dumped,” OGs hold the majority — and that majority gets more pronounced the higher you go. Winners and runners-up are overwhelmingly OG. The “Dumped” category flips, with bombshells making up a greater share, which makes sense given that many bombshells enter and exit quickly without ever threatening the top spots.</p>
 </section>
 </section>
 <section id="has-the-og-advantage-changed-over-time" class="level2">
@@ -79,7 +79,7 @@ Figure&nbsp;3: OG and Bombshell finalist rates by season, with lines connecting 
 </div>
 </div>
 </div>
-<p>There’s a lot of season-to-season noise here, so I’ll try to not read too much into individual wiggles. The broader pattern for the UK and USA does suggest the OG advantage may be softening over time, with more recent seasons show the lines might be converging. Australia, with fewer seasons in the data, is harder to read. Whether this reflects intentional format changes (more strategic bombshell casting? more bombshells? Casa Amor changes?) or just natural variation is an open question.</p>
+<p>There’s a lot of season-to-season noise here, so don’t read too much into individual wiggles. The broader pattern for the UK and USA does suggest the OG advantage may be softening over time — more recent seasons show the lines converging. Australia, with fewer seasons in the data, is harder to read. Whether this reflects intentional format changes (more strategic bombshell casting?) or just natural variation is an open question.</p>
 </section>
 <section id="what-about-couples" class="level2">
 <h2 class="anchored" data-anchor-id="what-about-couples">What about couples?</h2>
@@ -89,7 +89,7 @@ Figure&nbsp;3: OG and Bombshell finalist rates by season, with lines connecting 
 <div id="fig-couples-confessional" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-couples-confessional-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="https://isabelizimm.me/posts/love-island/index_files/figure-html/fig-couples-confessional-output-1.png" width="540" height="366" class="figure-img">
+<img src="https://isabelizimm.me/posts/love-island/index_files/figure-html/fig-couples-confessional-output-1.png" width="1171" height="787" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-couples-confessional-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: Couple composition displayed inside the Love Island confessional frame.
@@ -98,14 +98,14 @@ Figure&nbsp;4: Couple composition displayed inside the Love Island confessional 
 </div>
 </div>
 </div>
-<p>The couple-level view reinforces everything we saw with individuals. Both-OG couples make up a good share of winners and runners-up. Mixed couples (one OG, one bombshell) do appear in the finals as well, but both-bombshell couples at the very top are rare. If you walk into the villa on day one and find your person early, the data suggest that’s still the most reliable path to the final.</p>
+<p>The couple-level view reinforces everything we saw with individuals. Both-OG couples make up a majority of winners and runners-up. Mixed couples (one OG, one bombshell) do appear in the finals, but both-bombshell couples at the very top are rare. If you walk into the villa on day one and find your person early, the data suggest that’s still the most reliable path to the final.</p>
 
 
 </section>
 
  ]]></description>
   <guid>https://isabelizimm.me/posts/love-island/</guid>
-  <pubDate>Tue, 23 Jun 2026 00:00:00 GMT</pubDate>
+  <pubDate>Tue, 04 Aug 2026 00:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Python data package crossword</title>
