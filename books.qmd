@@ -2,7 +2,7 @@
 title: "What I'm reading"
 format:
   html:
-    css: books.scss
+    css: books.css
 ---
 
 ```{python}
@@ -40,11 +40,12 @@ weeks = (latest - earliest).days / 7
 books_per_week = round(total_books / weeks, 1)
 
 # ── recent 10 for bookshelf ──────────────────────────────────
+book_num = 10
 recent_5 = (
     df.with_columns(pl.col("date_read").cast(pl.Date).alias("read_date"))
     .filter(pl.col("read_date").is_not_null())
     .sort("read_date", descending=True)
-    .head(10)
+    .head(book_num)
     .with_columns(pl.col("cover_image").fill_null("./images/no-book.png"))
 )
 
@@ -246,7 +247,7 @@ I'm always happy to give a recommendation, especially for sci-fi and fantasy.
 
 ## Just Finished
 
-The ten most recently finished books — lift one off the shelf to see my take.
+My `{python} book_num` most recently finished books — lift one off the shelf to see my take.
 
 ```{python}
 #| echo: false

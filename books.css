@@ -1,7 +1,15 @@
 /* ============================================================
-   books.scss  –  immersive reading-log styles
+   books.css  –  immersive reading-log styles
    Companion to books.qmd (closeread-html format)
    ============================================================ */
+
+/* ---------- figures --------------------------------------- */
+/* Quarto emits .figure-img without .img-fluid, so wide plots
+   (the cover mosaic especially) overflow the column. */
+figure.figure img.figure-img {
+  max-width: 100%;
+  height: auto;
+}
 
 /* ---------- stat row (used with Quarto .columns layout) ---- */
 .stat-col {

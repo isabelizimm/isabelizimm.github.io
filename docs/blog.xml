@@ -10,7 +10,7 @@
 <atom:link href="https://isabelizimm.me/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Isabel Zimmerman&#39;s personal blog</description>
 <generator>quarto-1.8.25</generator>
-<lastBuildDate>Fri, 10 Jul 2026 04:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 04 Aug 2026 05:00:00 GMT</lastBuildDate>
 <item>
   <title>Do OGs or Bombshells win Love Island?</title>
   <link>https://isabelizimm.me/posts/love-island/</link>
@@ -105,7 +105,7 @@ Figure&nbsp;4: Couple composition displayed inside the Love Island confessional 
 
  ]]></description>
   <guid>https://isabelizimm.me/posts/love-island/</guid>
-  <pubDate>Fri, 10 Jul 2026 04:00:00 GMT</pubDate>
+  <pubDate>Tue, 04 Aug 2026 05:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Python data package crossword</title>
@@ -735,7 +735,7 @@ Figure&nbsp;4: Couple composition displayed inside the Love Island confessional 
 
  ]]></description>
   <guid>https://isabelizimm.me/posts/pypi-crossword/</guid>
-  <pubDate>Mon, 25 May 2026 04:00:00 GMT</pubDate>
+  <pubDate>Mon, 25 May 2026 05:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Casing calculator for making hardcover books</title>
@@ -909,7 +909,7 @@ Figure&nbsp;4: Couple composition displayed inside the Love Island confessional 
   <category>fun</category>
   <category>bookbinding</category>
   <guid>https://isabelizimm.me/posts/casing-calculator/</guid>
-  <pubDate>Fri, 20 Mar 2026 04:00:00 GMT</pubDate>
+  <pubDate>Fri, 20 Mar 2026 05:00:00 GMT</pubDate>
 </item>
 <item>
   <title>A gentle introduction to f-strings</title>
@@ -1174,7 +1174,7 @@ font-style: inherit;">'The value of movie_rating=8.7'</span></span></code></pre>
 
  ]]></description>
   <guid>https://isabelizimm.me/posts/f-strings/</guid>
-  <pubDate>Thu, 06 Nov 2025 05:00:00 GMT</pubDate>
+  <pubDate>Thu, 06 Nov 2025 06:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Building a portfolio website in Positron</title>
@@ -1379,7 +1379,7 @@ font-style: inherit;">quarto</span> publish quarto-pub</span></code></pre></div>
 
  ]]></description>
   <guid>https://isabelizimm.me/posts/quarto-blog-positron/</guid>
-  <pubDate>Wed, 05 Nov 2025 05:00:00 GMT</pubDate>
+  <pubDate>Wed, 05 Nov 2025 06:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Let AI do your coding laundry</title>
@@ -1447,7 +1447,7 @@ font-style: inherit;">quarto</span> publish quarto-pub</span></code></pre></div>
 </section></div> ]]></description>
   <category>ai</category>
   <guid>https://isabelizimm.me/posts/ai-laundry/</guid>
-  <pubDate>Tue, 30 Sep 2025 04:00:00 GMT</pubDate>
+  <pubDate>Tue, 30 Sep 2025 05:00:00 GMT</pubDate>
 </item>
 <item>
   <title>What is your IDE soulmate?</title>
@@ -1861,7 +1861,7 @@ font-style: inherit;">quarto</span> publish quarto-pub</span></code></pre></div>
 
  ]]></description>
   <guid>https://isabelizimm.me/posts/ide-quiz/</guid>
-  <pubDate>Wed, 17 Sep 2025 04:00:00 GMT</pubDate>
+  <pubDate>Wed, 17 Sep 2025 05:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Getting Started with Cline in Positron</title>
@@ -1953,7 +1953,7 @@ font-style: inherit;">quarto</span> publish quarto-pub</span></code></pre></div>
  ]]></description>
   <category>ai</category>
   <guid>https://isabelizimm.me/posts/cline_positron/</guid>
-  <pubDate>Fri, 21 Mar 2025 04:00:00 GMT</pubDate>
+  <pubDate>Fri, 21 Mar 2025 05:00:00 GMT</pubDate>
   <media:content url="https://isabelizimm.me/posts/cline_positron/cline.png" medium="image" type="image/png" height="128" width="128"/>
 </item>
 <item>
@@ -3068,7 +3068,7 @@ font-style: inherit;">&gt;</span></span></code></pre></div></div>
  ]]></description>
   <category>fun</category>
   <guid>https://isabelizimm.me/posts/audiobook-calculator/</guid>
-  <pubDate>Mon, 27 Jan 2025 05:00:00 GMT</pubDate>
+  <pubDate>Mon, 27 Jan 2025 06:00:00 GMT</pubDate>
   <media:content url="https://isabelizimm.me/posts/audiobook-calculator/book.png" medium="image" type="image/png" height="192" width="144"/>
 </item>
 <item>
@@ -3104,7 +3104,7 @@ font-style: inherit;">&gt;</span></span></code></pre></div></div>
  ]]></description>
   <category>cookies</category>
   <guid>https://isabelizimm.me/posts/chocolate-cookie/</guid>
-  <pubDate>Mon, 20 Jan 2025 05:00:00 GMT</pubDate>
+  <pubDate>Mon, 20 Jan 2025 06:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Plotnine plot contest</title>
@@ -3549,7 +3549,7 @@ font-style: inherit;">1</span>}))</span>
 </section></div> ]]></description>
   <category>python</category>
   <guid>https://isabelizimm.me/posts/plotnine-contest/</guid>
-  <pubDate>Tue, 25 Jun 2024 04:00:00 GMT</pubDate>
+  <pubDate>Tue, 25 Jun 2024 05:00:00 GMT</pubDate>
   <media:content url="https://isabelizimm.me/posts/plotnine-contest/output.png" medium="image" type="image/png" height="86" width="144"/>
 </item>
 <item>
@@ -3596,7 +3596,7 @@ It will smell fragrant, almost nutty. Put in freezer for 10 mins.
 </section></div> ]]></description>
   <category>cookies</category>
   <guid>https://isabelizimm.me/posts/cornstach-cream-cookie/</guid>
-  <pubDate>Wed, 05 Jun 2024 04:00:00 GMT</pubDate>
+  <pubDate>Wed, 05 Jun 2024 05:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Abstract art</title>
@@ -3635,7 +3635,7 @@ It will smell fragrant, almost nutty. Put in freezer for 10 mins.
  ]]></description>
   <category>conferences</category>
   <guid>https://isabelizimm.me/posts/abstracts/</guid>
-  <pubDate>Tue, 14 May 2024 04:00:00 GMT</pubDate>
+  <pubDate>Tue, 14 May 2024 05:00:00 GMT</pubDate>
   <media:content url="https://isabelizimm.me/posts/abstracts/toast_typing.png" medium="image" type="image/png" height="109" width="144"/>
 </item>
 <item>
@@ -3659,7 +3659,7 @@ It will smell fragrant, almost nutty. Put in freezer for 10 mins.
  ]]></description>
   <category>fun</category>
   <guid>https://isabelizimm.me/posts/spline/</guid>
-  <pubDate>Mon, 15 Apr 2024 04:00:00 GMT</pubDate>
+  <pubDate>Mon, 15 Apr 2024 05:00:00 GMT</pubDate>
   <media:content url="https://isabelizimm.me/posts/spline/intersection.png" medium="image" type="image/png" height="99" width="144"/>
 </item>
 <item>
@@ -3692,7 +3692,7 @@ It will smell fragrant, almost nutty. Put in freezer for 10 mins.
  ]]></description>
   <category>mlops</category>
   <guid>https://isabelizimm.me/posts/learn-mlops/</guid>
-  <pubDate>Fri, 05 Apr 2024 04:00:00 GMT</pubDate>
+  <pubDate>Fri, 05 Apr 2024 05:00:00 GMT</pubDate>
   <media:content url="https://isabelizimm.me/posts/learn-mlops/maple_smile.png" medium="image" type="image/png" height="143" width="144"/>
 </item>
 <item>
@@ -3842,7 +3842,7 @@ a {
   <category>conferences</category>
   <category>fun</category>
   <guid>https://isabelizimm.me/posts/blind-date-with-a-data-talk/</guid>
-  <pubDate>Thu, 07 Mar 2024 05:00:00 GMT</pubDate>
+  <pubDate>Thu, 07 Mar 2024 06:00:00 GMT</pubDate>
   <media:content url="https://isabelizimm.me/posts/blind-date-with-a-data-talk/talk-rec.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -3943,7 +3943,7 @@ font-style: inherit;"> # accepts color names like red, blue, or hex codes</span>
  ]]></description>
   <category>quarto</category>
   <guid>https://isabelizimm.me/posts/quarto-blog-agnostic/</guid>
-  <pubDate>Mon, 04 Sep 2023 04:00:00 GMT</pubDate>
+  <pubDate>Mon, 04 Sep 2023 05:00:00 GMT</pubDate>
 </item>
 <item>
   <title>A year in review: vetiver</title>
@@ -3998,7 +3998,7 @@ font-style: inherit;"> # accepts color names like red, blue, or hex codes</span>
   <category>r</category>
   <category>python</category>
   <guid>https://isabelizimm.me/posts/state-of-vetiver-2022/</guid>
-  <pubDate>Tue, 25 Oct 2022 04:00:00 GMT</pubDate>
+  <pubDate>Tue, 25 Oct 2022 05:00:00 GMT</pubDate>
   <media:content url="https://isabelizimm.me/posts/state-of-vetiver-2022/logo.png" medium="image" type="image/png" height="166" width="144"/>
 </item>
 <item>
@@ -4119,7 +4119,7 @@ font-style: inherit;">vi</span> ~/.Renviron</span></code></pre></div></div>
  ]]></description>
   <category>python</category>
   <guid>https://isabelizimm.me/posts/pyenv-in-rstudio/</guid>
-  <pubDate>Mon, 19 Sep 2022 04:00:00 GMT</pubDate>
+  <pubDate>Mon, 19 Sep 2022 05:00:00 GMT</pubDate>
   <media:content url="https://isabelizimm.me/posts/pyenv-in-rstudio/pyenv.jpeg" medium="image" type="image/jpeg"/>
 </item>
 <item>
@@ -4439,7 +4439,7 @@ font-style: inherit;">predict</span>(not_home_endpoint, not_home_data)</span></c
  ]]></description>
   <category>mlops</category>
   <guid>https://isabelizimm.me/posts/multiple-models-vetiver/</guid>
-  <pubDate>Sat, 10 Sep 2022 04:00:00 GMT</pubDate>
+  <pubDate>Sat, 10 Sep 2022 05:00:00 GMT</pubDate>
   <media:content url="https://isabelizimm.me/posts/multiple-models-vetiver/beardown.png" medium="image" type="image/png" height="108" width="144"/>
 </item>
 </channel>
