@@ -10,7 +10,907 @@
 <atom:link href="https://isabelizimm.me/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Isabel Zimmerman&#39;s personal blog</description>
 <generator>quarto-1.8.25</generator>
-<lastBuildDate>Thu, 06 Nov 2025 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 10 Jul 2026 04:00:00 GMT</lastBuildDate>
+<item>
+  <title>Do OGs or Bombshells win Love Island?</title>
+  <link>https://isabelizimm.me/posts/love-island/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>The dataset covers contestants from Love Island Australia, UK, and USA across multiple seasons. Each row is one contestant, with their entry day, exit day, and final placement. Contestants are labeled either <strong>OG</strong> (original islanders, present from day one) or <strong>Bombshell</strong> (latecomers who enter mid-season to shake things up).</p>
+<p>The central question: does it actually matter when you walk through those villa doors?</p>
+<section id="do-ogs-or-bombshells-place-higher" class="level2">
+<h2 class="anchored" data-anchor-id="do-ogs-or-bombshells-place-higher">Do OGs or Bombshells place higher?</h2>
+<section id="as-individuals" class="level3">
+<h3 class="anchored" data-anchor-id="as-individuals">As individuals</h3>
+<p>The most direct way to look at this is to ask: of all the OGs across every season, what share ended up winning? What share were runners-up? And how does that compare to bombshells?</p>
+<div id="cell-fig-individual-rate" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div id="fig-individual-rate" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-individual-rate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://isabelizimm.me/posts/love-island/index_files/figure-html/fig-individual-rate-output-1.png" width="864" height="528" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-individual-rate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Proportion of OGs and Bombshells reaching each placement tier.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The OG advantage is hard to miss. A much larger share of original islanders make it to the winner and runner-up spots compared to bombshells, while bombshells are dramatically over-represented among the dumped. This alone might just reflect that OGs have more time in the villa — but the gap at the very top is still striking even after accounting for that.</p>
+</section>
+<section id="whos-in-the-room" class="level3">
+<h3 class="anchored" data-anchor-id="whos-in-the-room">Who’s in the room?</h3>
+<p>Another way to frame this: look at the <em>composition</em> of each placement tier. If bombshells were equally competitive, you’d expect them to make up a meaningful share of winners — but do they?</p>
+<div id="cell-fig-composition" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div id="fig-composition" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-composition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://isabelizimm.me/posts/love-island/index_files/figure-html/fig-composition-output-1.png" width="864" height="528" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-composition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Share of OG vs Bombshell contestants within each placement tier.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The dashed line marks a 50/50 split. For every placement tier except “Dumped,” OGs hold the majority — and that majority gets more pronounced the higher you go. Winners and runners-up are overwhelmingly OG. The “Dumped” category flips, with bombshells making up a greater share, which makes sense given that many bombshells enter and exit quickly without ever threatening the top spots.</p>
+</section>
+</section>
+<section id="has-the-og-advantage-changed-over-time" class="level2">
+<h2 class="anchored" data-anchor-id="has-the-og-advantage-changed-over-time">Has the OG advantage changed over time?</h2>
+<p>Shows are always tinkering with their formats. Has the bombshell strategy gotten more effective over the years, or has the OG advantage held steady?</p>
+<div id="cell-fig-win-rate-by-season" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="7">
+<div id="fig-win-rate-by-season" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-win-rate-by-season-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://isabelizimm.me/posts/love-island/index_files/figure-html/fig-win-rate-by-season-output-1.png" width="960" height="432" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-win-rate-by-season-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: OG and Bombshell finalist rates by season, with lines connecting each season.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>There’s a lot of season-to-season noise here, so don’t read too much into individual wiggles. The broader pattern for the UK and USA does suggest the OG advantage may be softening over time — more recent seasons show the lines converging. Australia, with fewer seasons in the data, is harder to read. Whether this reflects intentional format changes (more strategic bombshell casting?) or just natural variation is an open question.</p>
+</section>
+<section id="what-about-couples" class="level2">
+<h2 class="anchored" data-anchor-id="what-about-couples">What about couples?</h2>
+<p>Love Island is ultimately a couples competition. So far we’ve looked at individuals, but the real unit of competition is the pairing. Let’s classify each finalist couple as <strong>Both OG</strong>, <strong>Both Bombshell</strong>, or <strong>Mixed</strong>, and see which type tends to win.</p>
+<div id="cell-fig-couples-confessional" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div id="fig-couples-confessional" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-couples-confessional-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://isabelizimm.me/posts/love-island/index_files/figure-html/fig-couples-confessional-output-1.png" width="1171" height="787" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-couples-confessional-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Couple composition displayed inside the Love Island confessional frame.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The couple-level view reinforces everything we saw with individuals. Both-OG couples make up a majority of winners and runners-up. Mixed couples (one OG, one bombshell) do appear in the finals, but both-bombshell couples at the very top are rare. If you walk into the villa on day one and find your person early, the data suggest that’s still the most reliable path to the final.</p>
+
+
+</section>
+
+ ]]></description>
+  <guid>https://isabelizimm.me/posts/love-island/</guid>
+  <pubDate>Fri, 10 Jul 2026 04:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>Python data package crossword</title>
+  <link>https://isabelizimm.me/posts/pypi-crossword/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>Each word is a popular data or data-science-y Python package. The clue is the one-line description available on <a href="https://pypi.org/">PyPI</a>. See if you can guess your favorite packages!</p>
+<style>
+  .cw-wrap {
+    --cell: 38px;
+    --bg: #fdfdfa;
+    --grid-border: #1a1a1a;
+    --cell-bg: #ffffff;
+    --cell-blocked: #1a1a1a;
+    --hl-word: #fff2a8;
+    --hl-cell: #ffd84d;
+    --wrong: #ff8585;
+    --solved: #c2eabd;
+    --ink: #1a1a1a;
+    --muted: #555;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    max-width: 980px;
+    margin: 20px auto;
+  }
+  .cw-row {
+    display: flex;
+    flex-direction: row;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  @media (max-width: 760px) {
+    .cw-row { flex-direction: column; gap: 18px; }
+    .cw-wrap { --cell: 32px; }
+  }
+
+  .cw-grid-wrap { flex-shrink: 0; }
+  .cw-grid {
+    display: grid;
+    border: 2px solid var(--grid-border);
+    background: var(--grid-border);
+    gap: 1px;
+    width: max-content;
+  }
+  .cw-cell {
+    width: var(--cell);
+    height: var(--cell);
+    background: var(--cell-bg);
+    position: relative;
+    box-sizing: border-box;
+  }
+  .cw-cell.blocked { background: var(--cell-blocked); }
+  .cw-cell .num {
+    position: absolute;
+    top: 1px; left: 3px;
+    font-size: 10px;
+    color: var(--muted);
+    pointer-events: none;
+    font-weight: 600;
+  }
+  .cw-cell input {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    text-align: center;
+    font-size: calc(var(--cell) * 0.55);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-family: inherit;
+    color: var(--ink);
+    caret-color: transparent;
+    padding: 0;
+    outline: none;
+  }
+  .cw-cell input:focus { background: var(--hl-cell); }
+  .cw-cell.in-word input { background: var(--hl-word); }
+  .cw-cell.in-word input:focus { background: var(--hl-cell); }
+  .cw-cell.wrong input { background: var(--wrong) !important; }
+  .cw-cell.revealed input { color: #2a6f97; }
+
+  .cw-controls {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cw-controls button {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 7px 14px;
+    border: 1.5px solid var(--ink);
+    background: var(--cell-bg);
+    color: var(--ink);
+    cursor: pointer;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .cw-controls button:hover { background: var(--hl-word); }
+  .cw-controls button.primary { background: var(--ink); color: #fff; }
+  .cw-controls button.primary:hover { background: #333; }
+
+  .cw-message {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 14px;
+    min-height: 20px;
+  }
+  .cw-message.solved {
+    background: var(--solved);
+    border: 1.5px solid #4a8b3f;
+    font-weight: 600;
+  }
+  .cw-message.checked { background: #f3f3f3; color: var(--muted); }
+
+  .cw-clues {
+    flex: 1;
+    min-width: 280px;
+  }
+  .cw-clue-section { margin-bottom: 18px; }
+  .cw-clue-section h3 {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 8px 0;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 4px;
+  }
+  .cw-clue-list { list-style: none; padding: 0; margin: 0; }
+  .cw-clue-list li {
+    padding: 5px 8px;
+    cursor: pointer;
+    display: flex;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.35;
+    border-radius: 3px;
+  }
+  .cw-clue-list li:hover { background: #f0f0f0; }
+  .cw-clue-list li.active {
+    background: var(--hl-word);
+    font-weight: 500;
+  }
+  .cw-clue-list li.solved-clue { color: #888; text-decoration: line-through; }
+  .cw-clue-list .num {
+    font-weight: 700;
+    flex-shrink: 0;
+    min-width: 22px;
+    text-align: right;
+  }
+
+  .cw-finish {
+    margin-top: 22px;
+    padding: 22px 26px;
+    background: var(--solved);
+    border: 2px solid #4a8b3f;
+    border-radius: 6px;
+    box-shadow: 4px 4px 0 rgba(74, 139, 63, 0.25);
+  }
+  .cw-finish h3 {
+    margin: 0 0 6px 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #2c5a26;
+  }
+  .cw-finish p {
+    margin: 0 0 14px 0;
+    color: #355a30;
+    font-size: 14px;
+  }
+  .cw-finish-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 8px 18px;
+  }
+  .cw-finish-list li {
+    font-size: 14px;
+    line-height: 1.4;
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(74, 139, 63, 0.35);
+  }
+  .cw-finish-list a {
+    font-weight: 700;
+    color: #1f3d6b;
+    text-decoration: none;
+    border-bottom: 1.5px solid #1f3d6b;
+  }
+  .cw-finish-list a:hover { color: #c44569; border-bottom-color: #c44569; }
+  .cw-finish-list .desc { color: #355a30; }
+</style>
+
+<div class="cw-wrap">
+  <div class="cw-row">
+    <div class="cw-grid-wrap">
+      <div id="cwGrid" class="cw-grid" aria-label="Crossword grid"></div>
+      <div class="cw-controls">
+        <button type="button" id="cwCheck" class="primary">check</button>
+        <button type="button" id="cwRevealLetter">reveal letter</button>
+        <button type="button" id="cwRevealWord">reveal word</button>
+        <button type="button" id="cwReset">reset</button>
+      </div>
+      <div id="cwMessage" class="cw-message" aria-live="polite"></div>
+      <div id="cwFinish" class="cw-finish" hidden="">
+        <h3 class="anchored">nice — you found all 13 packages</h3>
+        <p>each clue was lifted straight from PyPI. go explore:</p>
+        <ul id="cwFinishList" class="cw-finish-list"></ul>
+      </div>
+    </div>
+    <div class="cw-clues">
+      <div class="cw-clue-section">
+        <h3 class="anchored">Across</h3>
+        <ul id="cwAcross" class="cw-clue-list"></ul>
+      </div>
+      <div class="cw-clue-section">
+        <h3 class="anchored">Down</h3>
+        <ul id="cwDown" class="cw-clue-list"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const PUZZLE = {"rows": 12, "cols": 12, "cells": [{"row": 0, "col": 0, "letter": "P", "number": 1}, {"row": 0, "col": 1, "letter": "A"}, {"row": 0, "col": 2, "letter": "T"}, {"row": 0, "col": 3, "letter": "S", "number": 2}, {"row": 0, "col": 4, "letter": "Y"}, {"row": 0, "col": 6, "letter": "N", "number": 3}, {"row": 0, "col": 7, "letter": "U"}, {"row": 0, "col": 8, "letter": "M"}, {"row": 0, "col": 9, "letter": "B", "number": 4}, {"row": 0, "col": 10, "letter": "A"}, {"row": 1, "col": 0, "letter": "Y"}, {"row": 1, "col": 3, "letter": "C"}, {"row": 1, "col": 9, "letter": "O"}, {"row": 2, "col": 0, "letter": "M"}, {"row": 2, "col": 3, "letter": "I"}, {"row": 2, "col": 6, "letter": "T", "number": 5}, {"row": 2, "col": 9, "letter": "K"}, {"row": 3, "col": 0, "letter": "C"}, {"row": 3, "col": 2, "letter": "I", "number": 6}, {"row": 3, "col": 3, "letter": "P"}, {"row": 3, "col": 4, "letter": "Y"}, {"row": 3, "col": 5, "letter": "K"}, {"row": 3, "col": 6, "letter": "E"}, {"row": 3, "col": 7, "letter": "R"}, {"row": 3, "col": 8, "letter": "N"}, {"row": 3, "col": 9, "letter": "E"}, {"row": 3, "col": 10, "letter": "L"}, {"row": 4, "col": 3, "letter": "Y"}, {"row": 4, "col": 6, "letter": "N"}, {"row": 4, "col": 9, "letter": "H"}, {"row": 5, "col": 2, "letter": "X", "number": 7}, {"row": 5, "col": 6, "letter": "S"}, {"row": 6, "col": 1, "letter": "M", "number": 8}, {"row": 6, "col": 2, "letter": "A"}, {"row": 6, "col": 3, "letter": "T"}, {"row": 6, "col": 4, "letter": "P"}, {"row": 6, "col": 5, "letter": "L"}, {"row": 6, "col": 6, "letter": "O"}, {"row": 6, "col": 7, "letter": "T"}, {"row": 6, "col": 8, "letter": "L"}, {"row": 6, "col": 9, "letter": "I"}, {"row": 6, "col": 10, "letter": "B"}, {"row": 7, "col": 0, "letter": "D", "number": 9}, {"row": 7, "col": 2, "letter": "R"}, {"row": 7, "col": 6, "letter": "R"}, {"row": 8, "col": 0, "letter": "A"}, {"row": 8, "col": 2, "letter": "R"}, {"row": 8, "col": 4, "letter": "N", "number": 10}, {"row": 8, "col": 5, "letter": "B"}, {"row": 8, "col": 6, "letter": "F"}, {"row": 8, "col": 7, "letter": "O"}, {"row": 8, "col": 8, "letter": "R"}, {"row": 8, "col": 9, "letter": "M"}, {"row": 8, "col": 10, "letter": "A"}, {"row": 8, "col": 11, "letter": "T"}, {"row": 9, "col": 0, "letter": "S", "number": 11}, {"row": 9, "col": 1, "letter": "H"}, {"row": 9, "col": 2, "letter": "A"}, {"row": 9, "col": 3, "letter": "P"}, {"row": 9, "col": 6, "letter": "L"}, {"row": 10, "col": 0, "letter": "K"}, {"row": 10, "col": 2, "letter": "Y"}, {"row": 10, "col": 4, "letter": "P", "number": 12}, {"row": 10, "col": 5, "letter": "L"}, {"row": 10, "col": 6, "letter": "O"}, {"row": 10, "col": 7, "letter": "T"}, {"row": 10, "col": 8, "letter": "N"}, {"row": 10, "col": 9, "letter": "I"}, {"row": 10, "col": 10, "letter": "N"}, {"row": 10, "col": 11, "letter": "E"}, {"row": 11, "col": 6, "letter": "W"}], "across": [{"number": 1, "row": 0, "col": 0, "answer": "PATSY", "clue": "A Python package for describing statistical models and for building design matrices.", "name": "patsy"}, {"number": 3, "row": 0, "col": 6, "answer": "NUMBA", "clue": "compiling Python code using LLVM", "name": "numba"}, {"number": 6, "row": 3, "col": 2, "answer": "IPYKERNEL", "clue": "IPython Kernel for Jupyter", "name": "ipykernel"}, {"number": 8, "row": 6, "col": 1, "answer": "MATPLOTLIB", "clue": "Python plotting package", "name": "matplotlib"}, {"number": 10, "row": 8, "col": 4, "answer": "NBFORMAT", "clue": "The Jupyter Notebook format", "name": "nbformat"}, {"number": 11, "row": 9, "col": 0, "answer": "SHAP", "clue": "A unified approach to explain the output of any machine learning model.", "name": "shap"}, {"number": 12, "row": 10, "col": 4, "answer": "PLOTNINE", "clue": "A Grammar of Graphics for Python", "name": "plotnine"}], "down": [{"number": 1, "row": 0, "col": 0, "answer": "PYMC", "clue": "Probabilistic Programming in Python: Bayesian Modeling and Probabilistic Machine Learning with PyTensor", "name": "pymc"}, {"number": 2, "row": 0, "col": 3, "answer": "SCIPY", "clue": "Fundamental algorithms for scientific computing in Python", "name": "scipy"}, {"number": 4, "row": 0, "col": 9, "answer": "BOKEH", "clue": "Interactive plots and applications in the browser from Python", "name": "bokeh"}, {"number": 5, "row": 2, "col": 6, "answer": "TENSORFLOW", "clue": "___ is an open source machine learning framework for everyone.", "name": "tensorflow"}, {"number": 7, "row": 5, "col": 2, "answer": "XARRAY", "clue": "N-D labeled arrays and datasets in Python", "name": "xarray"}, {"number": 9, "row": 7, "col": 0, "answer": "DASK", "clue": "Parallel PyData with Task Scheduling", "name": "dask"}]};
+
+  const rows = PUZZLE.rows, cols = PUZZLE.cols;
+  // cellMap[r][c] = {letter, number, inputEl, cellEl} or null if blocked
+  const cellMap = Array.from({length: rows}, () => Array(cols).fill(null));
+  for (const c of PUZZLE.cells) {
+    cellMap[c.row][c.col] = {
+      letter: c.letter,
+      number: c.number || null,
+      inputEl: null,
+      cellEl: null,
+      revealed: false,
+    };
+  }
+
+  // For each entry, compute the list of (r,c) cells it covers.
+  function expandEntry(entry, direction) {
+    const cells = [];
+    for (let i = 0; i < entry.answer.length; i++) {
+      const r = direction === 'across' ? entry.row : entry.row + i;
+      const c = direction === 'across' ? entry.col + i : entry.col;
+      cells.push([r, c]);
+    }
+    return cells;
+  }
+  const acrossEntries = PUZZLE.across.map(e => ({...e, dir: 'across', cells: expandEntry(e, 'across')}));
+  const downEntries = PUZZLE.down.map(e => ({...e, dir: 'down', cells: expandEntry(e, 'down')}));
+  const allEntries = acrossEntries.concat(downEntries);
+
+  // cellToEntries[r][c] = {across: entry|null, down: entry|null}
+  const cellToEntries = Array.from({length: rows}, () =>
+    Array.from({length: cols}, () => ({across: null, down: null})));
+  for (const e of acrossEntries) for (const [r, c] of e.cells) cellToEntries[r][c].across = e;
+  for (const e of downEntries) for (const [r, c] of e.cells) cellToEntries[r][c].down = e;
+
+  // Build grid DOM
+  const gridEl = document.getElementById('cwGrid');
+  gridEl.style.gridTemplateColumns = `repeat(${cols}, var(--cell))`;
+  gridEl.style.gridTemplateRows = `repeat(${rows}, var(--cell))`;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const cellInfo = cellMap[r][c];
+      const div = document.createElement('div');
+      div.className = 'cw-cell';
+      if (!cellInfo) {
+        div.classList.add('blocked');
+      } else {
+        if (cellInfo.number) {
+          const numSpan = document.createElement('span');
+          numSpan.className = 'num';
+          numSpan.textContent = cellInfo.number;
+          div.appendChild(numSpan);
+        }
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.maxLength = 1;
+        input.autocomplete = 'off';
+        input.autocapitalize = 'characters';
+        input.spellcheck = false;
+        input.dataset.r = r;
+        input.dataset.c = c;
+        div.appendChild(input);
+        cellInfo.inputEl = input;
+        cellInfo.cellEl = div;
+      }
+      gridEl.appendChild(div);
+    }
+  }
+
+  // State
+  let activeEntry = acrossEntries[0] || downEntries[0];
+  let activeCell = activeEntry ? activeEntry.cells[0] : null;
+
+  function clearHighlights() {
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const info = cellMap[r][c];
+        if (info) info.cellEl.classList.remove('in-word');
+      }
+    }
+    document.querySelectorAll('.cw-clue-list li').forEach(li => li.classList.remove('active'));
+  }
+  function highlightEntry(entry) {
+    if (!entry) return;
+    for (const [r, c] of entry.cells) {
+      cellMap[r][c].cellEl.classList.add('in-word');
+    }
+    const listId = entry.dir === 'across' ? 'cwAcross' : 'cwDown';
+    const li = document.querySelector(`#${listId} li[data-num="${entry.number}"]`);
+    if (li) li.classList.add('active');
+  }
+  function setActive(entry, cell) {
+    clearHighlights();
+    activeEntry = entry;
+    activeCell = cell;
+    highlightEntry(entry);
+    if (cell) {
+      const inp = cellMap[cell[0]][cell[1]].inputEl;
+      if (inp) inp.focus();
+    }
+  }
+
+  function pickEntryAtCell(r, c, preferDir) {
+    const entries = cellToEntries[r][c];
+    if (preferDir && entries[preferDir]) return entries[preferDir];
+    if (entries.across) return entries.across;
+    return entries.down;
+  }
+
+  // Build clue lists
+  function renderClueLists() {
+    const acrossUl = document.getElementById('cwAcross');
+    const downUl = document.getElementById('cwDown');
+    acrossUl.innerHTML = '';
+    downUl.innerHTML = '';
+    for (const list of [{el: acrossUl, items: acrossEntries}, {el: downUl, items: downEntries}]) {
+      for (const entry of list.items) {
+        const li = document.createElement('li');
+        li.dataset.num = entry.number;
+        li.dataset.dir = entry.dir;
+        li.innerHTML = `<span class="num">${entry.number}.</span><span class="text">${entry.clue}</span>`;
+        li.addEventListener('click', () => {
+          const firstEmpty = entry.cells.find(([r, c]) => !cellMap[r][c].inputEl.value);
+          const targetCell = firstEmpty || entry.cells[0];
+          setActive(entry, targetCell);
+        });
+        list.el.appendChild(li);
+      }
+    }
+  }
+  renderClueLists();
+
+  // Click handlers on inputs
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const info = cellMap[r][c];
+      if (!info) continue;
+      const inp = info.inputEl;
+      inp.addEventListener('focus', () => {
+        // If we're already in an active entry that covers this cell, keep it.
+        const inActive = activeEntry && activeEntry.cells.some(([rr, cc]) => rr === r && cc === c);
+        const entries = cellToEntries[r][c];
+        let next;
+        if (inActive) next = activeEntry;
+        else next = pickEntryAtCell(r, c, activeEntry ? activeEntry.dir : 'across');
+        activeCell = [r, c];
+        if (next !== activeEntry) {
+          activeEntry = next;
+          clearHighlights();
+          highlightEntry(next);
+        }
+      });
+      inp.addEventListener('click', () => {
+        // Toggle direction if both entries exist and we're already focused here.
+        const entries = cellToEntries[r][c];
+        if (entries.across && entries.down && activeCell && activeCell[0] === r && activeCell[1] === c) {
+          const newDir = activeEntry.dir === 'across' ? 'down' : 'across';
+          if (entries[newDir]) {
+            activeEntry = entries[newDir];
+            clearHighlights();
+            highlightEntry(activeEntry);
+          }
+        }
+      });
+      inp.addEventListener('keydown', (ev) => handleKey(ev, r, c));
+      inp.addEventListener('input', (ev) => handleInput(ev, r, c));
+    }
+  }
+
+  function moveInActiveEntry(r, c, delta) {
+    if (!activeEntry) return;
+    const idx = activeEntry.cells.findIndex(([rr, cc]) => rr === r && cc === c);
+    if (idx < 0) return;
+    const next = activeEntry.cells[idx + delta];
+    if (next) {
+      activeCell = next;
+      cellMap[next[0]][next[1]].inputEl.focus();
+    }
+  }
+
+  function handleInput(ev, r, c) {
+    const v = ev.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(-1);
+    ev.target.value = v;
+    cellMap[r][c].cellEl.classList.remove('wrong');
+    cellMap[r][c].cellEl.classList.remove('revealed');
+    if (v) moveInActiveEntry(r, c, 1);
+    checkSolved();
+  }
+
+  function handleKey(ev, r, c) {
+    const key = ev.key;
+    // Single letter typed in a cell that already has a letter: clear first so the new letter takes its place.
+    if (key.length === 1 && /^[a-zA-Z]$/.test(key) && ev.target.value) {
+      ev.target.value = '';
+      cellMap[r][c].cellEl.classList.remove('wrong', 'revealed');
+      cellMap[r][c].revealed = false;
+    }
+    if (key === 'Backspace') {
+      if (ev.target.value === '') {
+        moveInActiveEntry(r, c, -1);
+        ev.preventDefault();
+      }
+      cellMap[r][c].cellEl.classList.remove('wrong');
+      return;
+    }
+    if (key === 'ArrowLeft')  { ev.preventDefault(); navigate(r, c, 0, -1); return; }
+    if (key === 'ArrowRight') { ev.preventDefault(); navigate(r, c, 0, +1); return; }
+    if (key === 'ArrowUp')    { ev.preventDefault(); navigate(r, c, -1, 0); return; }
+    if (key === 'ArrowDown')  { ev.preventDefault(); navigate(r, c, +1, 0); return; }
+    if (key === 'Tab') {
+      ev.preventDefault();
+      const dir = ev.shiftKey ? -1 : 1;
+      jumpToEntry(dir);
+      return;
+    }
+    if (key === ' ') {
+      // Space toggles direction at current cell
+      ev.preventDefault();
+      const entries = cellToEntries[r][c];
+      const newDir = activeEntry && activeEntry.dir === 'across' ? 'down' : 'across';
+      if (entries[newDir]) {
+        activeEntry = entries[newDir];
+        clearHighlights();
+        highlightEntry(activeEntry);
+      }
+      return;
+    }
+  }
+
+  function navigate(r, c, dr, dc) {
+    let nr = r + dr, nc = c + dc;
+    while (nr >= 0 && nr < rows && nc >= 0 && nc < cols) {
+      if (cellMap[nr][nc]) {
+        // Switch active entry to match move direction if possible
+        const wantDir = (dr !== 0) ? 'down' : 'across';
+        const entries = cellToEntries[nr][nc];
+        if (entries[wantDir]) {
+          activeEntry = entries[wantDir];
+          clearHighlights();
+          highlightEntry(activeEntry);
+        }
+        activeCell = [nr, nc];
+        cellMap[nr][nc].inputEl.focus();
+        return;
+      }
+      nr += dr; nc += dc;
+    }
+  }
+
+  function jumpToEntry(direction) {
+    const idx = allEntries.indexOf(activeEntry);
+    const next = allEntries[(idx + direction + allEntries.length) % allEntries.length];
+    const firstEmpty = next.cells.find(([rr, cc]) => !cellMap[rr][cc].inputEl.value);
+    setActive(next, firstEmpty || next.cells[0]);
+  }
+
+  // Buttons
+  function check() {
+    let anyWrong = false;
+    let filled = 0;
+    let total = 0;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const info = cellMap[r][c];
+        if (!info) continue;
+        total++;
+        const v = info.inputEl.value.toUpperCase();
+        if (v) filled++;
+        if (v && v !== info.letter) {
+          info.cellEl.classList.add('wrong');
+          anyWrong = true;
+        }
+      }
+    }
+    const msg = document.getElementById('cwMessage');
+    if (filled === 0) {
+      msg.className = 'cw-message checked';
+      msg.textContent = 'nothing typed yet';
+    } else if (anyWrong) {
+      msg.className = 'cw-message checked';
+      msg.textContent = 'some cells are wrong (highlighted)';
+    } else if (filled === total) {
+      msg.className = 'cw-message solved';
+      msg.textContent = 'solved!';
+    } else {
+      msg.className = 'cw-message checked';
+      msg.textContent = `${filled} of ${total} cells filled, all correct so far`;
+    }
+    setTimeout(() => {
+      document.querySelectorAll('.cw-cell.wrong').forEach(el => el.classList.remove('wrong'));
+    }, 1800);
+  }
+
+  function revealLetter() {
+    if (!activeCell) return;
+    const [r, c] = activeCell;
+    const info = cellMap[r][c];
+    info.inputEl.value = info.letter;
+    info.cellEl.classList.add('revealed');
+    info.revealed = true;
+    moveInActiveEntry(r, c, 1);
+    checkSolved();
+  }
+  function revealWord() {
+    if (!activeEntry) return;
+    for (const [r, c] of activeEntry.cells) {
+      const info = cellMap[r][c];
+      info.inputEl.value = info.letter;
+      info.cellEl.classList.add('revealed');
+      info.revealed = true;
+    }
+    checkSolved();
+  }
+  function reset() {
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const info = cellMap[r][c];
+        if (!info) continue;
+        info.inputEl.value = '';
+        info.cellEl.classList.remove('wrong', 'revealed');
+        info.revealed = false;
+      }
+    }
+    document.querySelectorAll('.cw-clue-list li.solved-clue').forEach(li => li.classList.remove('solved-clue'));
+    const msg = document.getElementById('cwMessage');
+    msg.className = 'cw-message';
+    msg.textContent = '';
+    document.getElementById('cwFinish').hidden = true;
+  }
+
+  function checkSolved() {
+    let allCorrect = true;
+    let anyEmpty = false;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const info = cellMap[r][c];
+        if (!info) continue;
+        const v = info.inputEl.value.toUpperCase();
+        if (!v) { anyEmpty = true; allCorrect = false; }
+        else if (v !== info.letter) allCorrect = false;
+      }
+    }
+    // Mark fully-correct entries with strikethrough
+    for (const entry of allEntries) {
+      const correct = entry.cells.every(([r, c]) =>
+        (cellMap[r][c].inputEl.value || '').toUpperCase() === cellMap[r][c].letter);
+      const listId = entry.dir === 'across' ? 'cwAcross' : 'cwDown';
+      const li = document.querySelector(`#${listId} li[data-num="${entry.number}"]`);
+      if (li) li.classList.toggle('solved-clue', correct);
+    }
+    if (allCorrect && !anyEmpty) {
+      const msg = document.getElementById('cwMessage');
+      msg.className = 'cw-message solved';
+      msg.textContent = 'solved! nice work.';
+      showFinishCard();
+    }
+  }
+
+  function showFinishCard() {
+    const card = document.getElementById('cwFinish');
+    if (!card.hidden) return;
+    const listEl = document.getElementById('cwFinishList');
+    listEl.innerHTML = '';
+    const entries = allEntries.slice().sort((a, b) => a.name.localeCompare(b.name));
+    for (const e of entries) {
+      const li = document.createElement('li');
+      const url = `https://pypi.org/project/${encodeURIComponent(e.name)}/`;
+      const desc = e.clue.replace(/___/g, e.name);
+      const a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = e.name;
+      li.appendChild(a);
+      li.appendChild(document.createTextNode(' — '));
+      const descSpan = document.createElement('span');
+      descSpan.className = 'desc';
+      descSpan.textContent = desc;
+      li.appendChild(descSpan);
+      listEl.appendChild(li);
+    }
+    card.hidden = false;
+  }
+
+  document.getElementById('cwCheck').addEventListener('click', check);
+  document.getElementById('cwRevealLetter').addEventListener('click', revealLetter);
+  document.getElementById('cwRevealWord').addEventListener('click', revealWord);
+  document.getElementById('cwReset').addEventListener('click', reset);
+
+  // Initial selection
+  if (activeEntry) setActive(activeEntry, activeEntry.cells[0]);
+})();
+</script>
+
+
+
+ ]]></description>
+  <guid>https://isabelizimm.me/posts/pypi-crossword/</guid>
+  <pubDate>Mon, 25 May 2026 04:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>Casing calculator for making hardcover books</title>
+  <link>https://isabelizimm.me/posts/casing-calculator/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>Calculate the dimensions for cutting cardboard pieces for a hardcover book case.</p>
+<style>
+  .calculator {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 40px;
+    border: 4px solid rgb(233, 150, 205);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(165, 37, 122, 0.1);
+  }
+  .calculator label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 4px;
+    font-weight: bold;
+  }
+  .calculator input, .calculator select {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+  .calculator button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 16px;
+    background-color: #CED5DA;
+    color: rgb(0, 0, 0);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .calculator button:hover {
+    background-color: rgb(233, 150, 205);
+  }
+  .result {
+    margin-top: 20px;
+    padding: 16px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    border-left: 4px solid rgb(233, 150, 205);
+  }
+  .result h3 {
+    margin-top: 0;
+  }
+  .result-item {
+    margin: 8px 0;
+  }
+  .input-row {
+    display: flex;
+    gap: 10px;
+  }
+  .input-row > div {
+    flex: 1;
+  }
+</style>
+
+<div class="calculator">
+  <label for="unit">Units</label>
+  <select id="unit" onchange="updateLabels()">
+    <option value="cm">Centimeters (cm)</option>
+    <option value="in">Inches (in)</option>
+  </select>
+
+  <label for="square">Square (overhang)</label>
+  <select id="square">
+    <option value="3">3 mm</option>
+    <option value="1.5">1.5 mm</option>
+  </select>
+
+  <label for="boardThickness">Board thickness</label>
+  <select id="boardThickness">
+    <option value="1.5">1.5 mm</option>
+    <option value="2" selected="">2 mm</option>
+    <option value="3">3 mm</option>
+  </select>
+
+  <label for="hinge">Hinge size</label>
+  <select id="hinge">
+    <option value="5">5 mm</option>
+    <option value="7" selected="">7 mm</option>
+    <option value="12">12 mm</option>
+  </select>
+
+  <div class="input-row">
+    <div>
+      <label for="textblockHeight">Textblock height <span id="heightUnit">(cm)</span></label>
+      <input type="number" id="textblockHeight" value="20" min="0" step="0.1">
+    </div>
+    <div>
+      <label for="textblockWidth">Textblock width <span id="widthUnit">(cm)</span></label>
+      <input type="number" id="textblockWidth" value="14" min="0" step="0.1">
+    </div>
+  </div>
+
+  <label for="spineWidth">Spine width (book thickness) <span id="spineUnit">(cm)</span></label>
+  <input type="number" id="spineWidth" value="2" min="0" step="0.1">
+
+  <button onclick="calculate()">Calculate</button>
+
+  <div class="result" id="result" style="display: none;"></div>
+</div>
+
+<script>
+  function updateLabels() {
+    const unit = document.getElementById('unit').value;
+    document.getElementById('heightUnit').textContent = `(${unit})`;
+    document.getElementById('widthUnit').textContent = `(${unit})`;
+    document.getElementById('spineUnit').textContent = `(${unit})`;
+  }
+
+  function calculate() {
+    const unit = document.getElementById('unit').value;
+    const square = parseFloat(document.getElementById('square').value); // in mm
+    const boardThickness = parseFloat(document.getElementById('boardThickness').value); // in mm
+    const hinge = parseFloat(document.getElementById('hinge').value); // in mm
+    const textblockHeight = parseFloat(document.getElementById('textblockHeight').value);
+    const textblockWidth = parseFloat(document.getElementById('textblockWidth').value);
+    const spineWidth = parseFloat(document.getElementById('spineWidth').value);
+
+    // Convert to the working unit
+    const squareInUnit = unit === 'cm' ? square / 10 : square / 25.4;
+    const boardInUnit = unit === 'cm' ? boardThickness / 10 : boardThickness / 25.4;
+    const gapMm = hinge;
+    const gapInUnit = unit === 'cm' ? gapMm / 10 : gapMm / 25.4;
+
+    // Calculations
+    const coverHeight = textblockHeight + (2 * squareInUnit);
+    const coverWidth = textblockWidth - gapInUnit; // reduced by hinge to maintain fore-edge overhang
+    const spinePieceWidth = spineWidth + (2 * boardInUnit);
+
+    // Total case width (for reference)
+    const totalCaseWidth = (2 * coverWidth) + spinePieceWidth + (2 * gapInUnit);
+
+    const resultElement = document.getElementById('result');
+    resultElement.style.display = 'block';
+    resultElement.innerHTML = `
+      <h3>Cut List</h3>
+      <div class="result-item"><strong>Cover boards (cut 2):</strong> ${coverHeight.toFixed(2)} ${unit} x ${coverWidth.toFixed(2)} ${unit}</div>
+      <div class="result-item"><strong>Spine piece (cut 1):</strong> ${coverHeight.toFixed(2)} ${unit} x ${spinePieceWidth.toFixed(2)} ${unit}</div>
+
+      <h3>Assembly</h3>
+      <div class="result-item"><strong>Gap between spine & covers:</strong> ${gapMm} mm (${gapInUnit.toFixed(2)} ${unit})</div>
+      <div class="result-item"><strong>Total case width:</strong> ${totalCaseWidth.toFixed(2)} ${unit}</div>
+
+      <h3>Notes</h3>
+      <p style="font-size: 0.9em; margin-bottom: 0;">
+        Cover height = textblock height + 2 &times; square<br>
+        Cover width = textblock width - hinge size<br>
+        Spine width = book thickness + 2 &times; board thickness<br>
+        Gap = hinge size
+      </p>
+    `;
+  }
+</script>
+
+
+
+ ]]></description>
+  <category>fun</category>
+  <category>bookbinding</category>
+  <guid>https://isabelizimm.me/posts/casing-calculator/</guid>
+  <pubDate>Fri, 20 Mar 2026 04:00:00 GMT</pubDate>
+</item>
 <item>
   <title>A gentle introduction to f-strings</title>
   <link>https://isabelizimm.me/posts/f-strings/</link>
@@ -548,6 +1448,420 @@ font-style: inherit;">quarto</span> publish quarto-pub</span></code></pre></div>
   <category>ai</category>
   <guid>https://isabelizimm.me/posts/ai-laundry/</guid>
   <pubDate>Tue, 30 Sep 2025 04:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>What is your IDE soulmate?</title>
+  <link>https://isabelizimm.me/posts/ide-quiz/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>Answer each question by selecting the option that best describes you. This quiz was made as part of my posit::conf(2025) talk about IDE choices.</p>
+
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .quiz-container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 25px;
+            border: 4px ridge #ff6b9d;
+            border-radius: 0px;
+            font-family: 'Arial Black', Arial, sans-serif;
+            background: linear-gradient(45deg, #ff6b9d 25%, transparent 25%), 
+                        linear-gradient(-45deg, #ff6b9d 25%, transparent 25%), 
+                        linear-gradient(45deg, transparent 75%, #ff6b9d 75%), 
+                        linear-gradient(-45deg, transparent 75%, #ff6b9d 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            background-color: #ffd93d;
+            box-shadow: 8px 8px 0px #333, 12px 12px 0px #666;
+        }
+        
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #a8e6cf 0%, #88d8c0 50%, #7fcdcd 100%);
+            border: 3px solid #333;
+            border-radius: 0px;
+            box-shadow: 4px 4px 0px #333;
+            position: relative;
+        }
+        
+        .question::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: repeating-linear-gradient(
+                45deg,
+                #ff6b9d,
+                #ff6b9d 2px,
+                #ffd93d 2px,
+                #ffd93d 4px
+            );
+            z-index: -1;
+            border-radius: 0px;
+        }
+        
+        .question h3 {
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 18px;
+            font-weight: 900;
+            text-shadow: 2px 2px 0px #fff;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 2px solid #333;
+            border-radius: 0px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #fff;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .option:hover {
+            background: #ffeb3b;
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0px #333;
+        }
+        
+        .option:active {
+            transform: translate(0px, 0px);
+            box-shadow: 2px 2px 0px #333;
+        }
+        
+        .option input {
+            margin-right: 12px;
+            transform: scale(1.2);
+            accent-color: #ff6b9d;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            padding: 15px 30px;
+            border: 3px solid #333;
+            border-radius: 0px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 900;
+            margin-top: 25px;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 0px #333;
+            box-shadow: 4px 4px 0px #333;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #c44569 0%, #ff6b9d 100%);
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #333;
+        }
+        
+        .submit-btn:active {
+            transform: translate(0px, 0px);
+            box-shadow: 2px 2px 0px #333;
+        }
+        
+        .submit-btn:disabled {
+            background: #999;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 2px 2px 0px #666;
+        }
+        
+        .results {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #a8e6cf 0%, #7fcdcd 100%);
+            border: 3px solid #333;
+            border-radius: 0px;
+            box-shadow: 6px 6px 0px #333;
+            position: relative;
+        }
+        
+        .results::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            right: -6px;
+            bottom: -6px;
+            background: repeating-linear-gradient(
+                90deg,
+                #ffd93d,
+                #ffd93d 4px,
+                #ff6b9d 4px,
+                #ff6b9d 8px
+            );
+            z-index: -1;
+        }
+        
+        .results h3 {
+            color: #333;
+            margin-top: 0;
+            font-weight: 900;
+            text-shadow: 2px 2px 0px #fff;
+            font-size: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .result-item {
+            margin: 12px 0;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            text-shadow: 1px 1px 0px #fff;
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+            color: white;
+            padding: 10px 20px;
+            border: 2px solid #333;
+            border-radius: 0px;
+            cursor: pointer;
+            margin-left: 15px;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 3px 3px 0px #333;
+            transition: all 0.2s ease;
+        }
+        
+        .reset-btn:hover {
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px #333;
+        }
+        
+        .reset-btn:active {
+            transform: translate(0px, 0px);
+            box-shadow: 1px 1px 0px #333;
+        }
+
+        /* High contrast mode for accessibility */
+        @media (prefers-contrast: high) {
+            .quiz-container {
+                background: #fff;
+                border: 4px solid #000;
+            }
+            
+            .question {
+                background: #f0f0f0;
+                border: 3px solid #000;
+            }
+            
+            .option {
+                background: #fff;
+                border: 2px solid #000;
+            }
+            
+            .option:hover {
+                background: #e0e0e0;
+            }
+        }
+
+        /* Reduced motion for accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            .option,
+            .submit-btn,
+            .reset-btn {
+                transition: none;
+                transform: none;
+            }
+            
+            .option:hover,
+            .submit-btn:hover,
+            .reset-btn:hover {
+                transform: none;
+            }
+        }
+    </style>
+
+
+    <div class="quiz-container">
+        <form id="quizForm">
+            <div class="question">
+                <h3 class="anchored">How interactive is your coding experience?</h3>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q1" value="A">
+                        A) I mostly run .py or .R scripts without needing notebooks or other interactive consoles.
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="B">
+                        B) I experiment a lot with code, using a mix of scripts, notebooks, and a console.
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="C">
+                        C) I solely use notebooks for my experiments.
+                    </label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3 class="anchored">How do you explore data?</h3>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q2" value="A">
+                        A) I have small or medium data that I would like to explore with an interface.
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="B">
+                        B) I have small, medium, or large data that I would like to explore with an interface.
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="C">
+                        C) I don’t need to view my data in an explorer format.
+                    </label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3 class="anchored">Do you love virtual environments?</h3>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q3" value="A">
+                        A) I might use multiple virtual environments, but don’t switch frequently.
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="B">
+                        B) I use many virtual environments and want the to experiment with them at the same time. 
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="C">
+                        C) I use 0-1 virtual environments.
+                    </label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3 class="anchored">Are you a data author?</h3>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q4" value="A">
+                        A) I use authoring tools like Quarto, but do not need a rich environment.
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="B">
+                        B) I use authoring tools like RMarkdown and Quarto and would like UI for common tasks.
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="C">
+                        C) I am comfortable using Quarto on the command line or using other tools for authoring.
+                    </label>
+                </div>
+            </div>
+
+            <button type="button" class="submit-btn" onclick="calculateResults()">Get Results</button>
+        </form>
+
+        <div id="results" class="results" style="display: none;">
+            <h3 class="anchored">Your Quiz Results:</h3>
+            <div id="resultContent"></div>
+            <button type="button" class="reset-btn" onclick="resetQuiz()">Take Quiz Again</button>
+        </div>
+    </div>
+
+    <script>
+        function calculateResults() {
+            const form = document.getElementById('quizForm');
+            const formData = new FormData(form);
+            
+            // Check if all questions are answered
+            const questions = ['q1', 'q2', 'q3', 'q4'];
+            for (let q of questions) {
+                if (!formData.get(q)) {
+                    alert('Please answer all questions before getting results.');
+                    return;
+                }
+            }
+            
+            // Count A, B, C responses
+            let countA = 0, countB = 0, countC = 0;
+            
+            for (let q of questions) {
+                const answer = formData.get(q);
+                if (answer === 'A') countA++;
+                if (answer === 'B') countB++;
+                if (answer === 'C') countC++;
+            }
+            
+            // Determine dominant type
+            let dominantType = '';
+            let maxCount = Math.max(countA, countB, countC);
+            
+            if (countA === maxCount && countA > countB && countA > countC) {
+                dominantType = "Type-A Chameleon. You're flexible enough to handle any project, but particular enough to spend three hours perfecting your workspace setup.";
+            } else if (countB === maxCount && countB > countA && countB > countC) {
+                dominantType = "Professional Alchemist. You have enterprise-level versatility with a secret statistician lurking inside, ready to unleash data magic.";
+            } else if (countC === maxCount && countC > countA && countC > countB) {
+                dominantType = "Free Spirit. Intuitive, visual, and convinced that the journey of discovery is just as important as the destination.";
+            } else {
+                // Handle ties
+                if (countA === countB && countA > countC) {
+                    dominantType = "Ambitious Diplomat. You want professional success AND academic credibility, basically the overachiever who also reads research papers for fun.";
+                } else if (countA === countC && countA > countB) {
+                    dominantType = "Strategic Visionary. You balance practical efficiency with creative exploration, like a who musician practices scales religiously but improvises jazz solos.";
+                } else if (countB === countC && countB > countA) {
+                    dominantType = "Artistic Scholar. You believe beautiful code should produce beautiful insights, preferably with beautiful statistical backing.";
+                } else {
+                    dominantType = "Analytically Ambidextrous. You are equally comfortable debugging production code, crafting statistical models, or prototyping in interactive notebooks.";
+                }
+            }
+            
+            // Display results
+            const resultContent = document.getElementById('resultContent');
+            resultContent.innerHTML = `
+                <div class="result-item"><strong>A responses:</strong> ${countA}</div>
+                <div class="result-item"><strong>B responses:</strong> ${countB}</div>
+                <div class="result-item"><strong>C responses:</strong> ${countC}</div>
+                <div class="result-item" style="margin-top: 15px; font-size: 18px; color: #007bff;">
+                    <strong>Your Primary Type: ${dominantType}</strong>
+                </div>
+            `;
+            
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function resetQuiz() {
+            document.getElementById('quizForm').reset();
+            document.getElementById('results').style.display = 'none';
+        }
+    </script>
+
+
+
+
+
+ ]]></description>
+  <guid>https://isabelizimm.me/posts/ide-quiz/</guid>
+  <pubDate>Wed, 17 Sep 2025 04:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Getting Started with Cline in Positron</title>
@@ -3127,368 +4441,6 @@ font-style: inherit;">predict</span>(not_home_endpoint, not_home_data)</span></c
   <guid>https://isabelizimm.me/posts/multiple-models-vetiver/</guid>
   <pubDate>Sat, 10 Sep 2022 04:00:00 GMT</pubDate>
   <media:content url="https://isabelizimm.me/posts/multiple-models-vetiver/beardown.png" medium="image" type="image/png" height="108" width="144"/>
-</item>
-<item>
-  <title>Github Actions all the way down</title>
-  <link>https://isabelizimm.me/posts/gha-making-gha/</link>
-  <description><![CDATA[ 
-
-
-
-
-<section id="the-lore" class="level1">
-<h1>The lore</h1>
-<p>I spent a while exploring how Python packages are made. It’s the wild west out there. There’s too many setup files, testing frameworks, no agreed-upon directory structure, and generally enough information to make your head spin. Luckily, you can use tools like <a href="https://cookiecutter.readthedocs.io/en/stable/index.html">cookiecutter</a> to quickly get started (once you figure out <a href="https://github.com/search?q=cookiecutter&amp;type=Repositories">which cookiecutter</a> you want to use). For my use case, I wanted to make a simple cookiecutter, but wanted to run some tests to make sure my configuration of files did all the things I expected it to do.</p>
-<p>The workflow was:</p>
-<pre><code>1. Edit my `cookiecutter`. 
-2. Run my cookiecutter to make a new package. 
-3. Push my new package to Github. 
-4. Run Github Actions. 
-5. Realize I messed up in step 1.</code></pre>
-<p>But what if, Github Actions could use the cookie cutter repo to create ANOTHER repo to automatically generate your package? And what if that freshly cookie-cut repo would run its own Github Actions to ensure everything was properly set up? Useless? Most likely. But, I was going to do it anyway.</p>
-</section>
-<section id="see-it-in-github-action" class="level1">
-<h1>See it in (Github) action</h1>
-<p><a href="https://github.com/isabelizimm/cookiecutter-custompy/blob/main/.github/workflows/gen_cookie.yml">GitHub Action that pushes to a different repo.</a></p>
-<p><a href="https://github.com/isabelizimm/making-cookies/tree/dev-branch/.github/workflows">GitHub Actions in receiving repo that runs once a push has been made.</a></p>
-</section>
-<section id="set-up" class="level1">
-<h1>Set up</h1>
-<p>You will need two different repos, a sending repo and receiving repo. In my case, the <a href="https://github.com/isabelizimm/cookiecutter-custompy/">sending repo</a> generates a cookiecutter template for a Python package, and then the <a href="https://github.com/isabelizimm/making-cookies/tree/dev-branch">receiving repo</a> is the output package. You don’t have to be familiar with <a href="https://cookiecutter.readthedocs.io/en/1.7.2/">cookiecutter templates</a> to understand this gist, but they’re worth a quick click if organization brings you joy.</p>
-<p>Before running your chain reaction of actions, a few pieces need to be set up. The receiving repo cannot be empty, so I just initialized it with an empty README.md. The next part is probably the most difficult if you’re unfamiliar, which is <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent#generating-a-new-ssh-key">generating an SSH key, click here for instructions</a>. Once you’ve gone into the terminal and generated the key, add the PUBLIC KEY to your SENDING repo and the PRIVATE KEY to your RECEIVING repo.</p>
-</section>
-<section id="ready-action" class="level1">
-<h1>Ready, ACTION!</h1>
-<p>The GitHub Action that sets off this package creation is below, or you can see the <a href="https://github.com/isabelizimm/cookiecutter-custompy/blob/main/.github/workflows/gen_cookie.yml">action in the repo, for context</a>. <em>Note: there are difference between the code below and the code in the repo, these changes were made for clarity and should not impact performance.</em></p>
-<pre><code># Creates cookie cutter and pushes to new repo
-name: Generate Cookiecutter
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
-  workflow_dispatch:
-  
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-python@v2
-      - name: Install requirements
-        run: pip install cookiecutter
-      - name: Make cookiecutter with default inputs
-        run: cookiecutter --no-input .
-      - name: Send to receiving repo
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          deploy_key: ${{ secrets.ACTIONS_DEPLOY_KEY }}
-          external_repository: isabelizimm/making-cookies
-          publish_branch: dev-branch
-          publish_dir: ./my_new_package
-          exclude_assets: ''</code></pre>
-<p>Really, the most important part here is the <code>Send to receiving repo</code> step. You see here that your sender deploy key is being utilized and the external repository and branch is specified. This Action will normally exclude certain files (in particular, we need <code>.github/</code> from the template) on push, which is we have to manually set <code>exclude_assets: ' '</code> so all files are being pushed.</p>
-<p>Once this action is running successfully, you will see a new branch, <code>dev-branch</code>, on the receiving repo, <code>making-cookies</code>. Congratulations! The hard part is finished.</p>
-<p>The second set of actions is less magical. This template package has <a href="https://github.com/isabelizimm/making-cookies/tree/dev-branch/.github/workflows">built-in GitHub Actions</a> to jump-start running tests and building docs. This second set of actions runs on push to any branch named “dev-*”, so they automatically start after the initial push to the branch from the sending repo.</p>
-<p>Hopefully this helps (or at least gives a starting point) others who are also exploring the capabilites of CI! Feel free to contact me if you have any suggestions or struggles. :)</p>
-<p><em>cheers,</em> <em>iz</em></p>
-
-
-</section>
-
- ]]></description>
-  <category>git</category>
-  <category>fun</category>
-  <guid>https://isabelizimm.me/posts/gha-making-gha/</guid>
-  <pubDate>Wed, 30 Mar 2022 04:00:00 GMT</pubDate>
-  <media:content url="https://isabelizimm.me/posts/gha-making-gha/cc.jpeg" medium="image" type="image/jpeg"/>
-</item>
-<item>
-  <title>Cat detection with explainers</title>
-  <link>https://isabelizimm.me/posts/image-explainability-pets/</link>
-  <description><![CDATA[ 
-
-
-
-
-<section id="pet-image-detection" class="level2">
-<h2 class="anchored" data-anchor-id="pet-image-detection">Pet image detection</h2>
-<p>The growing availability of big data has increased the benefits of using complex models, forcing data scientists to choose between accuracy and interpretability of a model’s output. Adding explainability methods to models that are not easily understood helps:</p>
-<ul>
-<li>Ensure transparency algorithmic decision-making</li>
-<li>Identify potential bias in the training data</li>
-<li>Give a deeper understanding of the process being modeled</li>
-</ul>
-<p>These methods are able to give insight into why your model generates specific outputs; explainability algorithms are especially useful in highly regulated industries (ie, pinpoint the attributes that caused someone to be denied/approved a home loan). We’ll demonstrate an <a href="https://homes.cs.washington.edu/~marcotcr/aaai18.pdf">anchor explainer</a> in this notebook to better understand why a generic image detection model is creating certain outputs using the <a href="https://github.com/SeldonIO/alibi">open-source library alibi</a>.</p>
-<div id="cell-2" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">import</span> os</span>
-<span id="cb1-2"><span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">import</span> tensorflow <span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">as</span> tf</span>
-<span id="cb1-3"><span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">import</span> matplotlib.pyplot <span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">as</span> plt</span>
-<span id="cb1-4"><span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">import</span> numpy <span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">as</span> np</span>
-<span id="cb1-5"></span>
-<span id="cb1-6"><span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">from</span> tensorflow.keras.applications.inception_v3 <span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">import</span> InceptionV3, decode_predictions</span>
-<span id="cb1-7"><span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">from</span> tensorflow.keras.preprocessing.image <span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">import</span> load_img, img_to_array</span>
-<span id="cb1-8"><span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">from</span> alibi.explainers <span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">import</span> AnchorImage</span></code></pre></div></div>
-</div>
-<p>To begin, we load and format the photo into a machine readable array.</p>
-<div id="cell-4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2021-04-12T00:09:47.420259Z&quot;,&quot;start_time&quot;:&quot;2021-04-12T00:09:47.407939Z&quot;}}" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">def</span> image_pipeline(image_name):  </span>
-<span id="cb2-2"></span>
-<span id="cb2-3">    <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#Format custom picture</span></span>
-<span id="cb2-4">    resized_image <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> load_img(image_name, target_size<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">299</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">299</span>))</span>
-<span id="cb2-5">    numpy_image <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> img_to_array(resized_image)</span>
-<span id="cb2-6">    image_batch <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> np.expand_dims(numpy_image, axis<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>)</span>
-<span id="cb2-7">    </span>
-<span id="cb2-8">    model <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> InceptionV3(weights<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'imagenet'</span>)</span>
-<span id="cb2-9">    preds <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> model.predict(image_batch)</span>
-<span id="cb2-10">    </span>
-<span id="cb2-11">    <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#Display results</span></span>
-<span id="cb2-12">    label <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> decode_predictions(preds, top<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>)</span>
-<span id="cb2-13">    plt.title(label[<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>])</span>
-<span id="cb2-14">    plt.imshow(resized_image)</span></code></pre></div></div>
-</div>
-<div id="cell-5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2021-04-12T00:09:52.393155Z&quot;,&quot;start_time&quot;:&quot;2021-04-12T00:09:47.422350Z&quot;}}" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1">image_name <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'cat.jpg'</span></span>
-<span id="cb3-2">image_pipeline(image_name)</span></code></pre></div></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://isabelizimm.me/posts/image-explainability-pets/index_files/figure-html/cell-4-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>The predict function returns the predictions via <a href="https://en.wikipedia.org/wiki/Softmax_function">Softmax</a>, which mean that the prediction can be translated as the probability that the image falls into one of the categories given in training. Even though we see this as a cat, the model gives a 100% probability that the image shows a pitcher. There are a few things to note here.</p>
-<ol type="1">
-<li>This is a photo I took of my own cat, so I can confidently know that the model has never seen the picture before. To a human eye, it is (hopefully) pretty obvious that the image is of a cat. However, oftentimes training data, especially images, does not accurately reflect photos that are taken by you or I. For example, the training photos may all have centered images in good lighting with nothing in the background, which is unrealistic for everyday images.</li>
-<li>This is a Softmax output. The model only gives us the names of its best guesses, not how strong the prediction is. This is a subtle differentiation. The model believes that pitcher is definitely the <em>best</em> guess, but it could only be 1% certain in this prediction. To solve this, we could add new outcome metrics, or tweak the model.</li>
-</ol>
-<p>Before we do any of that though, it could be useful for us to better understand how the model is making this prediction. We’ll use something called an explainer to dive deeper.</p>
-</section>
-<section id="explainability" class="level2">
-<h2 class="anchored" data-anchor-id="explainability">Explainability</h2>
-<p>We will use a local version of the model to build an <a href="https://homes.cs.washington.edu/~marcotcr/aaai18.pdf">anchor</a> explainer. This will show us what parts of the photo the model used in order to give the “pitcher” prediction.</p>
-<div id="cell-8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2021-04-12T00:09:53.474355Z&quot;,&quot;start_time&quot;:&quot;2021-04-12T00:09:53.378567Z&quot;}}" data-code_folding="[]" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">def</span> explainability_pipeline(image_name): </span>
-<span id="cb4-2">    </span>
-<span id="cb4-3">    <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># format custom picture</span></span>
-<span id="cb4-4">    resized_image <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> load_img(image_name, target_size<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">299</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">299</span>))</span>
-<span id="cb4-5">    numpy_image <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> img_to_array(resized_image)</span>
-<span id="cb4-6">    image_batch <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> np.expand_dims(numpy_image, axis<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>)</span>
-<span id="cb4-7">    </span>
-<span id="cb4-8">    <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># set hyperparameters</span></span>
-<span id="cb4-9">    image_shape <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">299</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">299</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>)</span>
-<span id="cb4-10">    segmentation_fn <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'slic'</span></span>
-<span id="cb4-11">    kwargs <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> {<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'n_segments'</span>: <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">15</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'compactness'</span>: <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">20</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'sigma'</span>: <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">.5</span>}</span>
-<span id="cb4-12"></span>
-<span id="cb4-13">    <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># load model</span></span>
-<span id="cb4-14">    model <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> InceptionV3(weights<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'imagenet'</span>)</span>
-<span id="cb4-15">    </span>
-<span id="cb4-16">    <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># explainer, from alibi library</span></span>
-<span id="cb4-17">    explainer <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> AnchorImage(model, image_shape, segmentation_fn<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span>segmentation_fn, </span>
-<span id="cb4-18">                            segmentation_kwargs<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span>kwargs, images_background<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="va" style="color: #111111;
-background-color: null;
-font-style: inherit;">None</span>)</span>
-<span id="cb4-19">    </span>
-<span id="cb4-20">    cat_image <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> image_batch[<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>]</span>
-<span id="cb4-21">    explanation <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> explainer.explain(cat_image, threshold<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">.95</span>, <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">\</span></span>
-<span id="cb4-22">                                    p_sample<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">.5</span>, tau<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.25</span>)</span>
-<span id="cb4-23"></span>
-<span id="cb4-24">    plt.imshow(explanation.anchor)</span></code></pre></div></div>
-</div>
-<div id="cell-9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2021-04-12T00:10:48.201668Z&quot;,&quot;start_time&quot;:&quot;2021-04-12T00:09:53.477393Z&quot;}}" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1">explainability_pipeline(image_name)</span></code></pre></div></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>skimage.measure.label's indexing starts from 0. In future version it will start from 1. To disable this warning, explicitely set the `start_label` parameter to 1.</code></pre>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://isabelizimm.me/posts/image-explainability-pets/index_files/figure-html/cell-6-output-2.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>It looks as though the model uses primarily the background to create this prediction, so it comes as no surprise that the classification is wildly incorrect. With this information in mind, data scientists may decide to go back and create a more robust exploration of the data and model. It may be the case that the training data of cats has only solid backgrounds, different lighting, different color/hair length cat, or some other feature that caused this image to not be identified correctly.</p>
-<p>Explainers will not fix the model itself. However, they are useful tools for data scientists to build well-architected models by exposing bias in training data and giving transparency to black-box models.</p>
-</section>
-<section id="try-your-own-pets" class="level2">
-<h2 class="anchored" data-anchor-id="try-your-own-pets">Try your own pets!</h2>
-<p>Either download or git clone this <a href="https://github.com/isabelizimm/pet-image-detection.git">demo repo</a> to your local machine. Import your own photo to the <code>data</code> folder. Change <code>your-image-name</code> in the final cell (see below for example) to match your image’s name, and press run!</p>
-<div id="cell-11" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1">custom_image_name <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'../data/your-image-name.jpg'</span></span>
-<span id="cb7-2">image_pipeline(custom_image_name)</span>
-<span id="cb7-3">explainability_pipeline(custom_image_name)</span></code></pre></div></div>
-</div>
-
-
-</section>
-
- ]]></description>
-  <category>python</category>
-  <guid>https://isabelizimm.me/posts/image-explainability-pets/</guid>
-  <pubDate>Sun, 20 Mar 2022 04:00:00 GMT</pubDate>
-  <media:content url="https://isabelizimm.me/posts/image-explainability-pets/preview-image.jpg" medium="image" type="image/jpeg"/>
 </item>
 </channel>
 </rss>

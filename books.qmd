@@ -1,186 +1,61 @@
 ---
-title: What I'm reading
-format: html
+title: "What I'm reading"
+format:
+  html:
+    css: books.scss
 ---
-
-The data in this report automatically gets automatically updated monthly, so this page should be relatively up-to-date on all the books I've reviewed on either Goodreads or Fable. This is not comprehensive of all the books I've read, but only what I've *reviewed* since I started tracking my reading in fall 2023. I'm always happy to give a recommendation, especially if you're also a sci-fi or fantasy lover!
-
-This page itself is a scratchpad/living document that I continue to update as I am curious about my own reading habits. I expect it to become prettier over time, but I thought it would be fun to share, even in a slightly WIP state! _Disclaimer: Positron Assistant helped me make some of these plots._
 
 ```{python}
 #| echo: false
 import polars as pl
-from great_tables import GT, md, html, loc, style
-from plotnine import *
-
-df = pl.read_parquet("https://github.com/isabelizimm/fable-collection/raw/refs/heads/main/data/combined.parquet")
-```
-
-```{python}
-#| echo: false
-#| fig-format: png
+import pandas as pd
+import plotly.graph_objects as go
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
+from plotnine import *
 from PIL import Image
 import requests
 from io import BytesIO
+from IPython.display import display, HTML
+from great_tables import GT, md, html, loc, style
 
-# Get 3 most recently read books
-recent_books = df.with_columns(
-    pl.col('date_read').cast(pl.Date).alias('read_date')
-).filter(
-    pl.col('read_date').is_not_null()
-).sort('read_date', descending=True).head(3).with_columns(
-    pl.col('cover_image').fill_null('./images/no-book.png')
+df = pl.read_parquet(
+    "https://github.com/isabelizimm/fable-collection/raw/refs/heads/main/data/combined.parquet"
 )
 
-# Create figure
-fig, ax = plt.subplots(figsize=(8, 4))
+# ── core stats ──────────────────────────────────────────────
+total_books = df.height
+total_pages = int(
+    df.filter(pl.col("page_count").is_not_null()).get_column("page_count").sum()
+)
+five_star = df.filter(pl.col("rating") == 5.0).height
 
-# Add title
-ax.text(0.5, 0.95, 'Most Recently Finished', 
-        ha='center', va='top', fontsize=16, fontweight='bold',
-        transform=ax.transAxes)
+dates_df = (
+    df.filter(pl.col("date_read").is_not_null())
+    .select(pl.col("date_read").cast(pl.Date))
+)
+earliest = dates_df.get_column("date_read").min()
+latest = dates_df.get_column("date_read").max()
+weeks = (latest - earliest).days / 7
+books_per_week = round(total_books / weeks, 1)
 
-# Draw shelf base
-shelf_y = 0.15
-shelf_thickness = 0.08
-shelf = patches.Rectangle((0.05, shelf_y), 0.9, shelf_thickness, 
-    linewidth=0, 
-    facecolor='#A0826D')
-ax.add_patch(shelf)
+# ── recent 10 for bookshelf ──────────────────────────────────
+recent_5 = (
+    df.with_columns(pl.col("date_read").cast(pl.Date).alias("read_date"))
+    .filter(pl.col("read_date").is_not_null())
+    .sort("read_date", descending=True)
+    .head(10)
+    .with_columns(pl.col("cover_image").fill_null("./images/no-book.png"))
+)
 
-# Add shadow/depth to shelf
-shadow = patches.Rectangle((0.05, shelf_y), 0.9, 0.02, 
-    linewidth=0, 
-    facecolor='#7A5C4D', alpha=0.7)
-ax.add_patch(shadow)
+# ── rating comparison ────────────────────────────────────────
+rating_data = df.filter(
+    pl.col("rating").is_not_null() & pl.col("community_avg_rating").is_not_null()
+)
 
-# Add shelf front edge (lighter highlight)
-edge = patches.Rectangle((0.05, shelf_y + shelf_thickness - 0.01), 0.9, 0.01, 
-                        linewidth=0, 
-                        facecolor='#C8A882')
-ax.add_patch(edge)
-
-# Position books on shelf
-book_spacing = 0.22
-start_x = 0.22
-
-for i, row in enumerate(recent_books.iter_rows(named=True)):
-    # Get cover image - either from URL or local file
-    cover_path = row['cover_image']
-    if cover_path.startswith('http'):
-        response = requests.get(cover_path)
-        img = Image.open(BytesIO(response.content))
-    else:
-        img = Image.open(cover_path)
-
-    # Convert to RGB PNG in memory so no raw JPEG bytes end up in figure output
-    buf = BytesIO()
-    img.convert("RGB").save(buf, format="PNG")
-    buf.seek(0)
-    img = Image.open(buf)
-
-    # Position book
-    x_pos = start_x + (i * book_spacing)
-    y_pos = shelf_y + shelf_thickness
-    width = 0.17
-    height = 0.55
-
-    # Display cover
-    ax.imshow(img, extent=[x_pos, x_pos + width, y_pos, y_pos + height], aspect='auto')
-    
-    # Add star rating above book using matplotlib markers
-    rating = row['rating']
-    if rating is not None:
-        num_filled = int(rating)
-        num_empty = 5 - num_filled
-        for j in range(5):
-            star_x = x_pos + width/2 - 0.04 + (j * 0.02)
-            star_y = y_pos + height + 0.03
-            if j < num_filled:
-                ax.plot(star_x, star_y, marker='*', markersize=10, color='#F39C12', linestyle='None')
-            else:
-                ax.plot(star_x, star_y, marker='*', markersize=10, color='lightgray', linestyle='None')
-
-# Set limits and remove axes
-ax.set_xlim(0, 1)
-ax.set_ylim(0, 1)
-ax.axis('off')
-
-plt.tight_layout()
-plt.show()
-```
-
-```{python}
-# | echo: false
-
-# Most read genres
+# ── genre data ───────────────────────────────────────────────
 genre_cols = [f"genre_{i}" for i in range(1, 7)]
-
-# Melt genres into long format
 genre_data = (
-    df.select(["title"] + genre_cols)
-    .unpivot(
-        index="title", on=genre_cols, variable_name="genre_rank", value_name="genre"
-    )
-    .filter(pl.col("genre").is_not_null() & (pl.col("genre") != ""))
-    .group_by("genre")
-    .agg(pl.len().alias("count"))
-    .sort("count", descending=True)
-    .head(15)
-)
-
-(
-    ggplot(genre_data, aes(x="reorder(genre, count)", y="count"))
-    + geom_bar(stat="identity", alpha=0.8)
-    + coord_flip()
-    + labs(title="Top 15 Book Genres", y="Number of Books", x='')
-    + theme_minimal()
-    + theme(
-        plot_title=element_text(size=16, weight="bold"),
-        plot_subtitle=element_text(size=11, color="#7F8C8D"),
-        axis_title=element_text(size=12, weight="bold"),
-        axis_text=element_text(size=10),
-        panel_grid_major_y=element_blank(),
-        panel_grid_minor=element_blank(),
-        figure_size=(6, 4)
-    )
-).show()
-```
-
-### Genres: volume vs. enjoyment
-
-Right now, I'm trying to whittle down my TBR (to be read) list.
-The goal of this graph is to give a bit of info on how much I am enjoying certain genres, to see if I might want to dig into one more or less!
-
-```{python}
-# | echo: false
-import plotly.graph_objects as go
-
-genre_emoji = {
-    "Sci-Fi": "🚀",
-    "Fantasy": "🧙",
-    "Romance": "💕",
-    "Literary Fiction": "📖",
-    "Thrillers": "🔪",
-    "Historical Fiction": "🏛️",
-    "Mystery": "🔍",
-    "Horror": "👻",
-    "Biography": "🧑",
-    "Young Adult": "✨",
-    "Fiction": "📚",
-    "Politics": "🗳️",
-    "LGBTQ+": "🏳️‍🌈",
-    "History": "📜",
-    "Classics": "🏺",
-    "Personal Growth": "🌱",
-    "Children's Fiction": "🧸",
-}
-
-genre_cols = [f"genre_{i}" for i in range(1, 7)]
-
-genre_plot_data = (
     df.select(["title", "rating"] + genre_cols)
     .unpivot(
         index=["title", "rating"],
@@ -195,260 +70,503 @@ genre_plot_data = (
         pl.len().alias("count"),
         pl.col("rating").mean().round(2).alias("avg_rating"),
     )
-    .filter(pl.col("count") >= 4)
-    .sort("avg_rating", descending=True)
+    .filter(pl.col("count") >= 3)
+    .sort("count", descending=True)
 )
 
-counts = genre_plot_data["count"].to_list()
-ratings = genre_plot_data["avg_rating"].to_list()
-genres = genre_plot_data["genre"].to_list()
-emojis = [genre_emoji.get(g, "📚") for g in genres]
+# ── author data ──────────────────────────────────────────────
+author_data = (
+    df.filter(pl.col("author").is_not_null())
+    .group_by("author")
+    .agg([pl.len().alias("count"), pl.mean("rating")])
+    .sort("count", descending=True)
+    .head(15)
+)
+
+# ── genre mix over time ──────────────────────────────────────
+TOP_N_GENRES = 7
+
+top_genre_names = (
+    df.filter(pl.col("genre_1").is_not_null())
+    .group_by("genre_1")
+    .agg(pl.len().alias("n"))
+    .sort("n", descending=True)
+    .head(TOP_N_GENRES)
+    .get_column("genre_1")
+    .to_list()
+)
+
+genre_time_pd = (
+    df.with_columns(pl.col("date_read").cast(pl.Date).alias("read_date"))
+    .filter(pl.col("read_date").is_not_null() & pl.col("genre_1").is_not_null())
+    .with_columns(pl.col("read_date").dt.truncate("1q").alias("quarter"))
+    .with_columns(
+        pl.when(pl.col("genre_1").is_in(top_genre_names))
+        .then(pl.col("genre_1"))
+        .otherwise(pl.lit("Other"))
+        .alias("genre_group")
+    )
+    .group_by(["quarter", "genre_group"])
+    .agg(pl.len().alias("count"))
+    .sort("quarter")
+    .to_pandas()
+)
+
+# ── monthly pace ─────────────────────────────────────────────
+monthly_pd = (
+    df.with_columns(pl.col("date_read").cast(pl.Date).alias("read_date"))
+    .filter(pl.col("read_date").is_not_null())
+    .with_columns(pl.col("read_date").dt.truncate("1mo").alias("month"))
+    .group_by("month")
+    .agg(
+        pl.len().alias("Books read"),
+        pl.col("page_count").sum().alias("Pages read"),
+    )
+    .sort("month")
+    .to_pandas()
+    .melt(id_vars="month", value_vars=["Books read", "Pages read"])
+)
+
+# ── timeline scatter data ────────────────────────────────────
+timeline_pd = (
+    df.with_columns(pl.col("date_read").cast(pl.Date).alias("read_date"))
+    .filter(pl.col("read_date").is_not_null() & pl.col("rating").is_not_null())
+    .with_columns(pl.col("page_count").fill_null(300))
+    .sort("read_date")
+    .to_pandas()
+)
+timeline_pd["review_short"] = (
+    timeline_pd["review"].fillna("No review written.").str[:160] + "…"
+)
+timeline_pd["marker_size"] = (timeline_pd["page_count"] / 60).clip(8, 28)
+
+# ── five-star table ──────────────────────────────────────────
+top_rated = (
+    df.filter(pl.col("rating") == 5.0)
+    .select(["cover_image", "title", "author", "genre_1", "community_avg_rating"])
+    .sort(pl.col("community_avg_rating"), descending=True)
+    .with_columns(
+        pl.col("cover_image").fill_null("https://github.com/isabelizimm/isabelizimm.github.io/blob/main/images/no-book.png?raw=true").alias("cover_image"),
+    )
+)
+```
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO – cover mosaic + intro text
+     ══════════════════════════════════════════════════════════ -->
+
+```{python}
+#| echo: false
+#| fig-format: png
+#| fig-width: 20
+#| fig-height: 6
+#| cache: true
+
+covers = (
+    df.filter(
+        pl.col("cover_image").is_not_null()
+        & pl.col("cover_image").str.starts_with("http")
+    )
+    .sort("date_read", descending=True)
+    .get_column("cover_image")
+    .to_list()[:20]
+)
+
+n_cols, n_rows = 10, 2
+n = min(n_cols * n_rows, len(covers))
+
+fig, ax = plt.subplots(figsize=(20, 6))
+fig.patch.set_facecolor("#1a0f08")
+ax.set_facecolor("#1a0f08")
+ax.set_xlim(0, n_cols)
+ax.set_ylim(0, n_rows)
+
+for i in range(n):
+    col = i % n_cols
+    row = n_rows - 1 - (i // n_cols)
+    try:
+        resp = requests.get(covers[i], timeout=6)
+        img = Image.open(BytesIO(resp.content)).convert("RGB")
+        ax.imshow(img, extent=[col, col + 1, row, row + 1], aspect="auto", zorder=1)
+    except Exception:
+        rect = patches.Rectangle((col, row), 1, 1, color="#2a1a10", zorder=1)
+        ax.add_patch(rect)
+
+overlay = patches.Rectangle((0, 0), n_cols, n_rows, color="#0d0804", alpha=0.60, zorder=2)
+ax.add_patch(overlay)
+ax.axis("off")
+plt.subplots_adjust(left=0, right=1, top=1, bottom=0)
+plt.show()
+```
+
+Data on this page updates automatically each month from my Goodreads and Fable reviews.
+It's not comprehensive of every book I've read, only ones I've reviewed since I started tracking in fall 2023. 
+I'm always happy to give a recommendation, especially for sci-fi and fantasy. 
+
+<!-- ═══════════════════════════════════════════════════════════
+     STAT ROW  –  Quarto native .columns layout
+     ══════════════════════════════════════════════════════════ -->
+
+:::{.stat-row-wrap}
+::: {.columns}
+
+::: {.column width="25%" .stat-col}
+[`{python} total_books`]{.stat-number}
+
+[books read]{.stat-label}
+:::
+
+::: {.column width="25%" .stat-col}
+[`{python} f"{total_pages:,}"`]{.stat-number}
+
+[pages turned]{.stat-label}
+:::
+
+::: {.column width="25%" .stat-col}
+[`{python} five_star`]{.stat-number}
+
+[five-star reads]{.stat-label}
+:::
+
+::: {.column width="25%" .stat-col}
+[`{python} books_per_week`]{.stat-number}
+
+[books per week]{.stat-label}
+:::
+
+:::
+:::
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     BOOKSHELF  –  10 most recently finished books
+     CSS hover cards with review snippets; accented by each
+     book's extracted cover palette color
+     ══════════════════════════════════════════════════════════ -->
+
+## Just Finished
+
+The ten most recently finished books — lift one off the shelf to see my take.
+
+```{python}
+#| echo: false
+#| output: asis
+
+shelf_html = '<div class="shelf-wrapper"><div class="shelf-container">'
+
+for book in recent_5.iter_rows(named=True):
+    title = (book["title"] or "").replace('"', "&quot;")
+    author = book["author"] or ""
+    rating = book["rating"] or 0
+    review_text = book["review"] or ""
+    review_snippet = review_text[:170] + ("…" if len(review_text) > 170 else "")
+    cover = book["cover_image"] or "./images/no-book.png"
+    accent = book["background_color"] or "#c8a06a"
+    filled = int(rating)
+    stars = ("★" * filled) + ("☆" * (5 - filled))
+
+    shelf_html += f"""
+    <div class="shelf-book" style="--accent: {accent}">
+      <img src="{cover}" alt="{title}" loading="lazy" />
+      <div class="shelf-card">
+        <div class="shelf-card-title">{title}</div>
+        <div class="shelf-card-author">{author}</div>
+        <div class="shelf-card-stars">{stars} ({rating})</div>
+        <div class="shelf-card-review">{review_snippet}</div>
+      </div>
+    </div>
+    """
+
+shelf_html += "</div></div>"
+display(HTML(shelf_html))
+```
+
+<!-- ═══════════════════════════════════════════════════════════
+     GENRE CONSTELLATION  –  closeread section
+     Sticky: bubble chart   Triggers: layered insights
+     ══════════════════════════════════════════════════════════ -->
+
+## Genre Landscape
+
+I have read across `{python} genre_data.height` genres, but some more than others. 
+
+Each bubble is a genre. Bigger means more books read. Greener means I loved them more on average. 
+The upper-right corner are my current favorites: genres I return to *and* rate highly.
+I should probably check out some more of the top left genres, since those are highly-rated, low-quantity genres I might like. 
+
+
+```{python}
+#| echo: false
+
+counts = genre_data["count"].to_list()
+ratings = genre_data["avg_rating"].to_list()
+genres = genre_data["genre"].to_list()
 
 fig_genre = go.Figure()
 
-# Emoji markers
-fig_genre.add_trace(go.Scatter(
-    x=counts,
-    y=ratings,
-    mode="text",
-    text=emojis,
-    textfont=dict(size=[max(16, c * 0.65) for c in counts]),
-    customdata=[[g, c, r] for g, c, r in zip(genres, counts, ratings)],
-    hovertemplate=(
-        "<b>%{customdata[0]}</b><br>"
-        "Books read: %{customdata[1]}<br>"
-        "Avg rating: %{customdata[2]:.2f}"
-        "<extra></extra>"
-    ),
-    showlegend=False,
-))
-
-# Genre name labels below each emoji
-fig_genre.add_trace(go.Scatter(
-    x=counts,
-    y=[r - 0.12 for r in ratings],
-    mode="text",
-    text=genres,
-    textfont=dict(
-        size=10,
-        color="#444",
-    ),
-    hoverinfo="skip",
-    showlegend=False,
-))
+fig_genre.add_trace(
+    go.Scatter(
+        x=counts,
+        y=ratings,
+        mode="markers+text",
+        marker=dict(
+            size=[max(24, c * 6) for c in counts],
+            color=ratings,
+            colorscale=[[0, "#e05c5c"], [0.5, "#f0c060"], [1, "#4caf82"]],
+            showscale=True,
+            colorbar=dict(
+                title="avg<br>rating",
+                thickness=10,
+                len=0.55,
+                x=1.02,
+                tickfont=dict(size=10),
+            ),
+            opacity=0.88,
+            line=dict(width=1.5, color="white"),
+        ),
+        text=genres,
+        textposition="middle center",
+        textfont=dict(size=9, color="black", family="Arial Black"),
+        customdata=[[g, c, r] for g, c, r in zip(genres, counts, ratings)],
+        hovertemplate=(
+            "<b>%{customdata[0]}</b><br>"
+            "Books read: %{customdata[1]}<br>"
+            "Avg rating: %{customdata[2]:.2f}"
+            "<extra></extra>"
+        ),
+    )
+)
 
 fig_genre.update_layout(
     xaxis=dict(
-        title="Books read",
+        title="books read",
         showgrid=True,
-        gridcolor="#eee",
+        gridcolor="#f0ebe5",
+        zeroline=False,
     ),
     yaxis=dict(
-        title="Average rating",
+        title="average rating",
         showgrid=True,
-        gridcolor="#eee",
-        range=[2.5, 5.2],
+        gridcolor="#f0ebe5",
+        range=[2.6, 5.3],
+        zeroline=False,
     ),
-    template="simple_white"
+    template="simple_white",
+    height=500,
+    autosize=True,
+    margin=dict(l=20, r=70, t=30, b=40),
 )
 
 fig_genre.show()
 ```
 
-### Most read authors
+## Most Read Authors
 
 ```{python}
 #| echo: false
 
-# Most read authors
-author_data = df.filter(
-    pl.col('author').is_not_null()
-).group_by('author').agg(
-    pl.len().alias('count')
-).sort('count', descending=True).head(15)
+author_data
 
 (
-    ggplot(author_data, aes(x='reorder(author, count)', y='count')) +
-    geom_bar(stat='identity', alpha=0.8) +
-    coord_flip() +
-    labs(
-        title='Top 15 Most Read Authors',
-        x='',
-        y='Number of Books'
-) +
-    theme_minimal() +
-    theme(
-        plot_title=element_text(size=16, weight='bold'),
-        plot_subtitle=element_text(size=11, color='#7F8C8D'),
-        axis_title=element_text(size=12, weight='bold'),
+    ggplot(author_data, aes(x="reorder(author, count)", y="count"))
+    + geom_bar(stat="identity", fill="#c8a06a", alpha=0.88)
+    + coord_flip()
+    + labs(title="", x="", y="books read")
+    + theme_minimal()
+    + theme(
         axis_text=element_text(size=10),
+        axis_title=element_text(size=11),
         panel_grid_major_y=element_blank(),
         panel_grid_minor=element_blank(),
-        figure_size=(6, 4)
+        figure_size=(7, 4),
     )
 ).show()
 ```
 
-### My reviews vs. community
 
-I'm always curious if my opinions line up with the community as a whole.
+<!-- ═══════════════════════════════════════════════════════════
+     MY RATINGS vs. COMMUNITY  –  closeread section
+     Sticky: annotated scatter   Triggers: layered story
+     ══════════════════════════════════════════════════════════ -->
+
+## My Take vs. The Crowd
+
+I'm always curious whether my opinions line up with the community. 
+Each point is a book I've read and rated. 
+Hover to see which one. 
+
+My ratings tend to sit slightly above the community average overall. 
+The dotted diagonal is perfect agreement. 
+Points above it are books I loved more than most. 
+Points below are books where I didn't love it as much as others. 
 
 ```{python}
 #| echo: false
-#| include: false
 
-# Personal vs community ratings
-# skipping in favor of plotly (chunk below), since you can hover to see title
-rating_data = df.filter(
-    pl.col('rating').is_not_null() &
-    pl.col('community_avg_rating').is_not_null()
+scatter_data = rating_data.filter(pl.col("rating_difference").is_not_null())
+
+top_pos = scatter_data.sort("rating_difference", descending=True).head(4)
+top_neg = scatter_data.sort("rating_difference").head(4)
+outliers = pl.concat([top_pos, top_neg])
+
+fig_scatter = go.Figure()
+
+fig_scatter.add_trace(
+    go.Scatter(
+        x=scatter_data["community_avg_rating"].to_list(),
+        y=scatter_data["rating"].to_list(),
+        mode="markers",
+        marker=dict(
+            color=scatter_data["rating_difference"].to_list(),
+            colorscale=[
+                [0, "#d94f4f"],
+                [0.4, "#bdc3c7"],
+                [0.6, "#bdc3c7"],
+                [1, "#4caf82"],
+            ],
+            cmin=-2,
+            cmax=2,
+            size=10,
+            opacity=0.65,
+            showscale=False,
+            line=dict(width=0.5, color="white"),
+        ),
+        customdata=(
+            scatter_data.select("title", "author", "rating_difference")
+            .to_pandas()
+            .values.tolist()
+        ),
+        hovertemplate=(
+            "<b>%{customdata[0]}</b><br>"
+            "%{customdata[1]}<br>"
+            "My rating: %{y}&nbsp;&nbsp;Community: %{x:.2f}<br>"
+            "Difference: %{customdata[2]:+.2f}"
+            "<extra></extra>"
+        ),
+        showlegend=False,
+        name="",
+    )
 )
 
-(
-    ggplot(rating_data, aes(x='community_avg_rating', y='rating')) +
-    geom_point(aes(color='rating_difference'), alpha=0.6, size=2) +
-    scale_color_gradient2(
-        low='#E74C3C', mid='#95A5A6', high='#27AE60',
-        midpoint=0,
-        name='Rating\nDifference'
-    ) +
-    xlim(0, 5) +
-    ylim(0, 5) +
-    labs(
-        title='Personal vs. Community Ratings',
-        x='Community average rating',
-        y='My rating'
-    ) +
-    theme_minimal() +
-    theme(
-        plot_title=element_text(size=16, weight='bold'),
-        plot_subtitle=element_text(size=11, color='#7F8C8D'),
-        axis_title=element_text(size=12, weight='bold'),
-        axis_text=element_text(size=10),
-        legend_position='right',
-        panel_grid_minor=element_blank()
+for row in outliers.iter_rows(named=True):
+    diff = row["rating_difference"]
+    short_title = row["title"][:24] + ("…" if len(row["title"]) > 24 else "")
+    fig_scatter.add_annotation(
+        x=row["community_avg_rating"],
+        y=row["rating"],
+        text=short_title,
+        showarrow=True,
+        arrowhead=2,
+        arrowsize=1,
+        arrowwidth=1.5,
+        arrowcolor="#8a7060",
+        ax=50 if diff > 0 else -50,
+        ay=-35 if diff > 0 else 35,
+        font=dict(size=9, color="#3d2b1f"),
+        bgcolor="rgba(255,255,255,0.92)",
+        bordercolor="#c8a06a",
+        borderwidth=1.5,
+        borderpad=4,
     )
-).show()
+
+fig_scatter.add_shape(
+    type="line",
+    x0=2.8,
+    y0=2.8,
+    x1=5.0,
+    y1=5.0,
+    line=dict(color="#c8a06a", width=1.5, dash="dot"),
+)
+fig_scatter.add_annotation(
+    x=4.2,
+    y=4.55,
+    text="perfect agreement",
+    showarrow=False,
+    font=dict(size=9, color="#8a7060"),
+    textangle=-38,
+)
+
+fig_scatter.update_layout(
+    xaxis=dict(
+        title="community average rating",
+        showgrid=True,
+        gridcolor="#f0ebe5",
+        range=[2.8, 5.1],
+        zeroline=False,
+    ),
+    yaxis=dict(
+        title="my rating",
+        showgrid=True,
+        gridcolor="#f0ebe5",
+        range=[0.5, 5.5],
+        zeroline=False,
+    ),
+    template="simple_white",
+    height=500,
+    autosize=True,
+    margin=dict(l=20, r=20, t=30, b=40),
+)
+
+fig_scatter.show()
 ```
 
+## Five-Star Reads
+
+Every book I've given a perfect score, sorted by how the community rated them. 
+A useful filter if you're looking for your next read.
+
 ```{python}
 #| echo: false
-import plotly.express as px
-fig = px.scatter(
-    rating_data.to_pandas(),
-    x='community_avg_rating',
-    y='rating',
-    color='rating_difference',
-    hover_data=['title', 'author'],
-    title="Personal vs. Community rating",
-    labels=dict({"community_avg_rating": "Community average rating", "rating": "My rating"}),
-    template='simple_white'
+
+from itables import show
+
+def _stars_plain(val):
+    if val is None:
+        return ""
+    full = int(round(val))
+    return f'{"★" * full}{"☆" * (5 - full)}  {val:.2f}'
+
+top_rated_pd = top_rated.to_pandas()
+top_rated_pd["Cover"] = top_rated_pd["cover_image"].apply(
+    lambda x: f'<img src="{x}" height="64" style="border-radius:3px;box-shadow:1px 2px 5px rgba(0,0,0,.15);">'
 )
-fig.update_layout(coloraxis_showscale=False)
-fig.show()
-```
+top_rated_pd["Community Rating"] = top_rated_pd["community_avg_rating"].apply(_stars_plain)
 
-### Five star books
+display_df = top_rated_pd.rename(columns={
+    "title": "Title",
+    "author": "Author",
+    "genre_1": "Genre",
+})[["Cover", "Title", "Author", "Genre", "Community Rating"]]
 
-These are all books that I have rated as five star reads.
-I've sorted them here by highest-rated by the community to hopefully help you find your new favorite book!
-
-```{python}
-#| echo: false
-#| include: false
-
-# table of 5* books
-from star_rating import create_star_rating
-
-top_rated = df.filter(
-    pl.col('rating') == 5.0,
-    pl.col('cover_image').is_not_null()
-).select([
-    'cover_image',
-    'title',
-    'author',
-    'genre_1',
-    'community_avg_rating'
-]).sort(pl.col('community_avg_rating'), descending=True
-).with_columns([
-    pl.col('cover_image')
-        .fill_null('./images/no-book.png')
-        .alias('cover_image'),
-    pl.col('community_avg_rating')
-        .map_elements(lambda x: create_star_rating(x))
-])
-
-(
-    GT(top_rated)
-    .tab_header(
-        title=md("What does the community think of my five star ratings?"),
-    )
-    .cols_label(
-        cover_image="Cover",
-        title="Title",
-        author="Author",
-        genre_1="Primary genre",
-        community_avg_rating="Community rating"
-    )
-    .fmt_image(
-        columns='cover_image',
-        height='80px',
-        width='60px'
-    )
-    .tab_style(
-        style=style.text(weight='bold'),
-        locations=loc.body(columns='title')
-    )
-    .tab_options(
-        table_font_size='13px',
-        heading_title_font_size='22px',
-        column_labels_font_weight='bold',
-        column_labels_background_color='#34495E',
-        row_striping_background_color='#F8F9FA'
-    )
-    .cols_width(
-        cases={
-            "cover_image": "10%",
-            "title": "35%",
-            "author": "15%",
-            "genre_1": "10%",
-            "community_avg_rating": "20%"
-        }
-    )
+show(
+    display_df,
+    classes="display compact",
+    style="width:100%;font-size:0.9rem",
+    columnDefs=[{"orderable": False, "targets": 0}],
+    allow_html=True
 )
 ```
 
-### Pages and books per month
+## Reading Pace
 
-A running tally of how much I'm reading per month! 
-I'm particularly curious about the difference between number of books versus number of pages.
+A running tally of how much I'm reading per month. 
+I'm particularly curious about the gap between book count and page count — some months feel busy but the books were short.
 
 ```{python}
 #| echo: false
 
-monthly_data = df.with_columns(
-    pl.col('date_read').cast(pl.Date).alias('read_date')
-).filter(
-    pl.col('read_date').is_not_null()
-).with_columns(
-    pl.col('read_date').dt.truncate('1mo').alias('month')
-).group_by('month').agg(
-    pl.len().alias('books_read'),
-    pl.col('page_count').sum().alias('total_pages')
-).sort('month').to_pandas()
-
-monthly_long = (
-    monthly_data.rename(columns={"books_read": "Books read", "total_pages": "Pages read"})
-    .melt(id_vars="month", value_vars=["Books read", "Pages read"])
-)
-
 (
-    ggplot(monthly_long, aes(x="month", y="value"))
-    + geom_col(fill="#3498DB", alpha=0.85)
+    ggplot(monthly_pd, aes(x="month", y="value"))
+    + geom_col(fill="#c8a06a", alpha=0.88)
     + facet_wrap("variable", ncol=1, scales="free_y")
     + scale_x_date(date_breaks="2 months", date_labels="%b\n%Y")
-    + labs(title="Books and Pages Read per Month", x="", y="")
+    + labs(title="", x="", y="")
     + theme_minimal()
-    + theme(figure_size=(9, 5))
-)
+    + theme(
+        strip_text=element_text(size=11, weight="bold"),
+        axis_text=element_text(size=9),
+        panel_grid_minor=element_blank(),
+        figure_size=(9, 5),
+    )
+).show()
 ```

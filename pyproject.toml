@@ -17,4 +17,5 @@ dependencies = [
     "requests>=2.32.5",
     "shinylive>=0.8.4",
     "pyyaml",
+    "itables>=2.8.1",
 ]
