@@ -3,12 +3,16 @@
 - Currently working on the [Positron IDE](https://positron.posit.co/).
 - [`vetiver`](https://github.com/rstudio/vetiver-python), Python package. MLOps framework for versioning, deploying, and monitoring models. Creator, maintainer. 2021-present.
 - [`pins`](https://github.com/rstudio/pins-python), Python package.  Publish data, models, and other Python objects to different backends. Maintainer. 2023-present.
+- [`jupyter-positron-server`](https://github.com/posit-dev/jupyter-positron-server), Python package. Run Positron Server inside JupyterHub. Creator, maintainer. 2026-present.
+- Curated analysis-ready data repositories for pop culture content like [Dancing with the Stars](https://github.com/isabelizimm/dwts) and [Love Island](https://github.com/isabelizimm/love-island-data)
 - [`paintnine`](https://github.com/isabelizimm/paintnine), Python package. Make abstract art based off of [`plotnine`](https://plotnine.org/). Creator. 2022.
 - [pyOpenSci](https://www.pyopensci.org/), Open source organization. Review and guide others through peer-reviewing Python packages. Editor emeritus and reviewer, 2023-2025. Editor-in-Chief Emeritus, Winter 2024. [List of reviews I've participated in.](https://github.com/pyOpenSci/software-submission/issues?q=is:issue%20isabelizimm)
 - Other contributions to projects such as Cline, `plotnine`, `great-tables`, and more. [See my GitHub](https://github.com/isabelizimm).
 
 #### Conference talks
 
+-   posit::conf() 2026: [Positron everywhere all at once](https://github.com/isabelizimm/talk-positron-everywhere)
+-   PyLadiesCon 2025: [Making GUI data analysis reproducible with Python](https://2025.conference.pyladies.com/en/session/making-gui-data-exploration-reproducible-with-python/)
 -   PyData Boston 2025 keynote: [A toolkit for building and using tools](https://www.youtube.com/watch?v=0i-r3gl4WLU&list=PLGVZCDnMOq0rhHGZp727T3aRoUYwXXxQJ&index=15)
 -   posit::conf() 2025: [IDE-ntity crisis: Choosing the right tool for you](https://www.youtube.com/watch?v=GrSWg8o_SFQ)
 -   PyData NYC 2024: [End-to-end data science with the Positron IDE](https://www.youtube.com/watch?v=p3_ywAsIJCw)
@@ -22,7 +26,9 @@
 
 #### Other speaking engagements
 
--   The Legacy Podcast by Florida Poly: podcast guest, 2026. Recording forthcoming.
+-   Occasional host for [The Test Set](https://posit.co/thetestset/episodes): Episodes 22, 23, and 25.
+-   posit::conf() 2026 Workshop: [Modern Data Science in Python](https://github.com/posit-conf-2026/modern-ds-python), co-taught with Jeroen Janssens and Richard Iannone
+-   [The Legacy Podcast by Florida Poly](https://open.spotify.com/episode/0fu0VnJ64IWieTMFMuQGh2?si=aa8f36341fa849a1): podcast guest, 2026.
 -   Data Science Hangout 2025: [Open source development practices](https://www.youtube.com/watch?v=WgIxs9flpck), co-presented with Davis Vaughan
 -   Data Science Lab by Posit 2025: [Exploring Positron settings](https://www.youtube.com/watch?v=QIYyeuZ_ISY), co-presented with Davis Vaughan
 -   Unlocking My Potential: [podcast guest, 2025.](https://www.youtube.com/watch?v=KOvsiY7DwXw) 
@@ -32,18 +38,19 @@
 -   RStudio Meetup 2022: [MLOps with vetiver in Python and R](https://www.youtube.com/watch?v=oFQANK13-k4), co-presented with Julia Silge
 -   O'Reilly AI Superstream: MLOps 2022: [Composable Tools for Robust MLOps Deployment](https://www.oreilly.com/videos/ai-superstream-mlops/0636920847809/0636920847809-video343669/)
 
+#### Written work
+
+-  Real Python tutorial writer. [See my Real Python portfolio.](https://realpython.com/team/izimmerman/)
+-  Various Posit open source blog posts. [See my Posit open source portfolio.](https://opensource.posit.co/blog/?q=isabel+zimmerman)
+- [Evaluating the MLOps readiness of your team](https://posit.co/blog/mlops-readiness/). Published on the Posit blog.
+- [Meta-Analysis of the Machine Learning Operations Open Source Ecosystem](https://ieeexplore.ieee.org/abstract/document/10460015). 2023 International Conference on Machine Learning and Applications (ICMLA).
+
 #### Outreach and other
 
--   Florida Poly Women+ Venture committee member, 2025-present.
+-   Florida Poly Women+ Venture committee member, 2025-2026.
 -   [Berlin Buzzwords](https://2026.berlinbuzzwords.de/) [program committee](https://2026.berlinbuzzwords.de/program-commitee/), 2026.
 
 #### Education
 
 - Bachelors of Science, Data Science from Florida Polytechnic University. Concentrated in quantitative economics and econometrics. Completed May 2021.
 - Masters of Science, Computer Science from Florida Polytechnic University. Concentrated in data science. Completed May 2023.
-
-#### Written work
-
--  Real Python tutorial writer. [See my portfolio.]()
-- [Evaluating the MLOps readiness of your team](https://posit.co/blog/mlops-readiness/). Published on the Posit blog.
-- [Meta-Analysis of the Machine Learning Operations Open Source Ecosystem](https://ieeexplore.ieee.org/abstract/document/10460015). 2023 International Conference on Machine Learning and Applications (ICMLA).
