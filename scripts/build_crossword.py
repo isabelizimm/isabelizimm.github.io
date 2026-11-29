@@ -56,6 +56,8 @@ def can_place(grid: list[list[str | None]], word: str, row: int, col: int,
             if existing is not None:
                 if existing != ch:
                     return False, 0
+                if (c > 0 and grid[r][c - 1] is not None) or (c + 1 < cols and grid[r][c + 1] is not None):
+                    return False, 0
                 intersections += 1
             else:
                 # The cells perpendicular to a non-intersecting letter must be empty,
@@ -82,6 +84,8 @@ def can_place(grid: list[list[str | None]], word: str, row: int, col: int,
         existing = grid[r][c]
         if existing is not None:
             if existing != ch:
+                return False, 0
+            if (r > 0 and grid[r - 1][c] is not None) or (r + 1 < rows and grid[r + 1][c] is not None):
                 return False, 0
             intersections += 1
         else:
